@@ -46,7 +46,9 @@ jobs:
         run: |
           git config user.name "verify-bot"
           git config user.email "bot@users.noreply.github.com"
-          [ -f verify-live.txt ] || echo "no report" > verify-live.txt
-          git add verify-live.txt deploy-status.txt 2>/dev/null || true
+          if [ ! -f verify-live.txt ]; then echo "no report" > verify-live.txt; fi
+          git add -f verify-live.txt
           git commit -m "chore: live site verification [skip ci]" || echo "no changes"
-          git push || echo "push failed"
+          git fetch origin arena/e6321f12-trading
+          git rebase origin/arena/e6321f12-trading || true
+          git push origin HEAD:arena/e6321f12-trading || echo "push failed"
