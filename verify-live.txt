@@ -1,0 +1,29 @@
+time=2026-11-28T12:43:42Z
+=== https://xauusd-terminal.onrender.com ===
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.216597s
+Not Found
+
+--- checks ---
+MISS XAUUSD Terminal
+MISS assets/css/terminal.css
+MISS assets/js/xau-data.js
+MISS priceChart
+MISS term-nav
+=== https://xauusd-terminal.onrender.com/index.html ===
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.110182s
+Not Found
+
+--- checks ---
+MISS XAUUSD Terminal
+MISS assets/css/terminal.css
+MISS assets/js/xau-data.js
+MISS priceChart
+MISS term-nav
+=== subresources ===
+assets/css/styles.css          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+assets/css/terminal.css        HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+assets/js/xau-data.js          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+assets/js/terminal.js          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+assets/favicon.svg             HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+journal/index.html             HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
+404.html                       HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
