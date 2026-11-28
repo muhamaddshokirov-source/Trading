@@ -56,6 +56,8 @@ html = html.replace(
 );
 
 writeFileSync(resolve(root, "xauusd-terminal.html"), html, "utf8");
+// keep the deployable copy in sync (Render/Netlify publish this folder)
+try { writeFileSync(resolve(root, "public/xauusd-terminal.html"), html, "utf8"); } catch (e) {}
 
 const kb = (Buffer.byteLength(html, "utf8") / 1024).toFixed(1);
 console.log(`✔ xauusd-terminal.html — ${kb} KB`);
