@@ -1,6 +1,6 @@
-time=2026-11-28T12:48:36Z
+time=2026-11-28T12:50:30Z
 === https://xauusd-terminal.onrender.com ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.104792s
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.074997s
 Not Found
 
 --- checks ---
@@ -10,7 +10,7 @@ MISS assets/js/xau-data.js
 MISS priceChart
 MISS term-nav
 === https://xauusd-terminal.onrender.com/index.html ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.109896s
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.067767s
 Not Found
 
 --- checks ---
