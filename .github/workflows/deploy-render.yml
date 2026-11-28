@@ -1,0 +1,125 @@
+name: Deploy to Render
+
+# Bu workflow Render API'sini GitHub Actions runner ichidan chaqiradi.
+# Kalit faqat repo "Secrets"da turadi — hech qanday chatga yozilmaydi.
+#
+# Kerak: Settings → Secrets and variables → Actions → New repository secret
+#    RENDER_API_KEY = <Render → Account Settings → API Keys>
+#
+# Ishga tushishi: qo'lda (Actions → Run workflow) yoki push'da.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/e6321f12-trading"]
+    paths-ignore:
+      - "deploy-status.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secret
+        id: guard
+        run: |
+          if [ -z "${{ secrets.RENDER_API_KEY }}" ]; then
+            echo "::error::RENDER_API_KEY secret topilmadi. Settings → Secrets → Actions bo'limiga qo'shing."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy via Render API
+        if: steps.guard.outputs.skip == '0'
+        env:
+          KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -uo pipefail
+          OUT="deploy-status.txt"
+          API="https://api.render.com/v1"
+          NAME="xauusd-terminal"
+          REPO="https://github.com/muhamaddshokirov-source/Trading"
+          BRANCH="arena/e6321f12-trading"
+
+          : > $OUT
+          echo "time=$(date -u +%FT%TZ)" >> $OUT
+          echo "=== 1) owners ===" >> $OUT
+          OWNERS=$(curl -sS -m 30 -H "Authorization: Bearer $KEY" -H "Accept: application/json" "$API/owners")
+          echo "$OWNERS" | head -c 600 >> $OUT; echo >> $OUT
+          OWNER=$(echo "$OWNERS" | jq -r '.[0].owner.id // .[0].id // empty' 2>/dev/null)
+          echo "owner_id=$OWNER" >> $OUT
+          if [ -z "$OWNER" ]; then echo "::error::owner topilmadi (kalit noto'g'ri?)"; exit 1; fi
+
+          echo "=== 2) existing services ===" >> $OUT
+          SVC_LIST=$(curl -sS -m 30 -H "Authorization: Bearer $KEY" "$API/services?limit=100")
+          SVC=$(echo "$SVC_LIST" | jq -r --arg n "$NAME" '[.[]? | select(.service.name==$n)] | .[0].service.id // empty' 2>/dev/null)
+          echo "existing_service_id=$SVC" >> $OUT
+
+          if [ -z "$SVC" ]; then
+            echo "=== 3) creating static site ===" >> $OUT
+            CREATE=$(jq -n --arg owner "$OWNER" --arg repo "$REPO" --arg branch "$BRANCH" --arg name "$NAME" '{
+              type: "static_site",
+              name: $name,
+              ownerId: $owner,
+              repo: $repo,
+              branch: $branch,
+              autoDeploy: "yes",
+              serviceDetails: {
+                buildCommand: "",
+                publishPath: ".",
+                pullRequestPreviewsEnabled: "no"
+              }
+            }')
+            RESP=$(curl -sS -m 60 -X POST "$API/services" \
+              -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -H "Accept: application/json" \
+              -d "$CREATE")
+            echo "$RESP" | head -c 1500 >> $OUT; echo >> $OUT
+            SVC=$(echo "$RESP" | jq -r '.service.id // .id // empty' 2>/dev/null)
+            echo "created_service_id=$SVC" >> $OUT
+          fi
+
+          if [ -z "$SVC" ]; then echo "::error::service yaratilmadi — deploy-status.txt ga javob yozildi"; exit 1; fi
+
+          echo "=== 4) trigger deploy ===" >> $OUT
+          DEP=$(curl -sS -m 60 -X POST "$API/services/$SVC/deploys" \
+            -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -H "Accept: application/json" \
+            -d '{"clearCache":"do_not_clear"}')
+          echo "$DEP" | head -c 600 >> $OUT; echo >> $OUT
+          DEP_ID=$(echo "$DEP" | jq -r '.id // empty' 2>/dev/null)
+          echo "deploy_id=$DEP_ID" >> $OUT
+
+          echo "=== 5) poll ===" >> $OUT
+          for i in $(seq 1 40); do
+            sleep 15
+            INFO=$(curl -sS -m 30 -H "Authorization: Bearer $KEY" "$API/services/$SVC/deploys/$DEP_ID")
+            ST=$(echo "$INFO" | jq -r '.status // empty' 2>/dev/null)
+            echo "poll $i -> $ST" >> $OUT
+            case "$ST" in
+              live) break ;;
+              build_failed|canceled|deactivated) break ;;
+            esac
+          done
+
+          echo "=== 6) final ===" >> $OUT
+          SVC_INFO=$(curl -sS -m 30 -H "Authorization: Bearer $KEY" "$API/services/$SVC")
+          echo "$SVC_INFO" | jq -r '{id:.id, name:.name, url:(.serviceDetails.url // .serviceDetails.publicUrl // .dashboardUrl), suspended:.suspended}' >> $OUT 2>/dev/null || echo "$SVC_INFO" | head -c 800 >> $OUT
+          URL=$(echo "$SVC_INFO" | jq -r '.serviceDetails.url // .serviceDetails.publicUrl // empty' 2>/dev/null)
+          echo "URL=$URL" >> $OUT
+          echo "### Render deploy" >> $GITHUB_STEP_SUMMARY
+          echo "- status: **$ST**" >> $GITHUB_STEP_SUMMARY
+          echo "- url: $URL" >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit status
+        if: always()
+        run: |
+          git config user.name "deploy-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f deploy-status.txt ] || echo "no status produced" > deploy-status.txt
+          git add deploy-status.txt
+          git commit -m "chore: render deploy status [skip ci]" || echo "no changes"
+          git push || echo "push failed"
