@@ -5,23 +5,14 @@ services:
     name: xauusd-terminal
     runtime: static
     branch: arena/e6321f12-trading
-    buildCommand: ""
     staticPublishPath: .
     autoDeploy: true
+    pullRequestPreviewsEnabled: false
     headers:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
-      - path: /assets/*
-        name: Cache-Control
-        value: public, max-age=604800
-      - path: /*.html
-        name: Cache-Control
-        value: public, max-age=0, must-revalidate
     routes:
       - type: rewrite
         source: /journal
-        destination: /journal/index.html
-      - type: rewrite
-        source: /journal/
         destination: /journal/index.html
