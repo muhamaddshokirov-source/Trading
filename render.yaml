@@ -5,7 +5,7 @@ services:
     name: xauusd-terminal
     runtime: static
     branch: arena/e6321f12-trading
-    staticPublishPath: .
+    staticPublishPath: ./
     autoDeploy: true
     pullRequestPreviewsEnabled: false
     headers:
