@@ -1,0 +1,19 @@
+# Netlify — build kerak emas, papkani to'g'ridan-to'g'ri chiqaradi
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/journal"
+  to = "/journal/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

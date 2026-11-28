@@ -12,6 +12,14 @@ Lokal: `python3 -m http.server 8000` → http://localhost:8000
 
 GitHub CDN: https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html
 
+## 📦 Bir faylli versiya (eng oson joylashtirish)
+
+`xauusd-terminal.html` — **174 KB, hamma CSS/JS ichida**. Internet shart emas, server shart emas:
+
+- Faylni yuklab oling → ikki marta bosing → terminal ochiladi (`file://` ham ishlaydi)
+- Yoki shu faylni Netlify Drop / Vercel / Render / hosting panelingizga tashlang — bir zumda sayt
+- Qayta yasash: `node tools/build-single.mjs`
+
 ## 🚀 Deploy (Render — 2 daqiqa)
 
 Sayt to'liq statik: **build buyrug'i yo'q, runtime yo'q** — Render'ning Static Site turiga to'g'ridan-to'g'ri tushadi.
