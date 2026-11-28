@@ -1,139 +1,83 @@
-# Nexora — Trading Journal
+# XAUUSD Terminal — Nexora
 
-## 🔗 Live demo (hech qanday login/parolsiz)
+Professional **oltin (XAUUSD) tahlil terminali**: texnik + fundamental tahlil, iqtisodiy kalendar,
+sessiya tahlili, kalit darajalar va savdo playbook — hammasi bitta sahifada, UZ/EN.
 
-**https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html**
+Sof HTML + CSS + JavaScript. Build yo'q, freymvork yo'q, **grafiklar ham o'zimizning SVG dvigatel**
+(shamlar, EMA/Bollinger, MACD, RSI, tooltip, crosshair, resize).
 
-| Sahifa | Havola |
-|---|---|
-| Dashboard | [index.html](https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html) |
-| Savdolar | [trades.html](https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/trades.html) |
-| Tahlil | [analytics.html](https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/analytics.html) |
-| Jurnal | [journal.html](https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/journal.html) |
-| Tariflar | [pricing.html](https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/pricing.html) |
+## 🔗 Live demo
 
-> Bu GitHub'ning statik CDN'i (raw.githack) orqali ishlaydi — API kalit kerak emas.
-> Cache yangilanmasa, havola oxiriga `?v=2` qo'shib oching.
+Lokal: `python3 -m http.server 8000` → http://localhost:8000
 
-### Doimiyroq domen kerakmi? (GitHub Pages — 1 daqiqa)
-1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. **Actions → Deploy to GitHub Pages → Run workflow** (branch: `arena/e6321f12-trading`)
-3. Manzil: `https://muhamaddshokirov-source.github.io/Trading/`
-
-Professional ko'rinishdagi **trading journal / analytics dashboard**. Sof HTML + CSS + JavaScript
-(hech qanday build, freymvork yoki CDN talab qilmaydi) — shuning uchun istalgan static hosting'ga
-bir zumda joylasa bo'ladi.
-
-![status](https://img.shields.io/badge/status-demo-14f0a4) ![stack](https://img.shields.io/badge/stack-vanilla%20JS-8b5cff)
+GitHub CDN: https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html
 
 ## Sahifalar
 
-| Sahifa | Fayl | Nima bor |
-|---|---|---|
-| **Dashboard** | `index.html` | 4 KPI + sparkline, kapital egri chizig'i (30/90/all), win-loss donut, so'nggi savdolar, savdo kalendari, instrumentlar va strategiyalar tahlili, intizom balli |
-| **Trades** | `trades.html` | 210 ta demo savdo: qidiruv, long/short filtri, strategiya filtri, ustunlar bo'yicha saralash, pagination, CSV eksport |
-| **Analytics** | `analytics.html` | AI xulosa, oylik P&L, hafta kunlari, R-ko'paytma gistogrammasi, long/short taqsimoti, drawdown egri chizig'i, eng yaxshi/yomon savdolar, setup jadvali |
-| **Journal** | `journal.html` | Yozuvlar (mood + teglar), kunlik qoidalar checklist, intizom statistikasi, yangi yozuv qo'shish |
-| **Pricing** | `pricing.html` | 3 tarif, oylik/yillik toggle, FAQ (accordion), CTA |
+| Bo'lim | Nima bor |
+|---|---|
+| **01 Umumiy ko'rinish** | Narx tickeri, H1/M5…D1 shamli grafik (EMA20/50/200 + Bollinger + pivot darajalar), MACD va RSI panellari, **Bias dvigateli** (6 omil), keyingi 4 ta hodisa |
+| **02 Texnik tahlil** | 6 taymfreym bo'yicha signal kartalari (D1→M5), indikator jadvali (RSI, ADX, ATR, Stochastic, BB, EMA tartibi, pivot holati), tuzilma darajalari |
+| **03 Fundamental** | Oltinni boshqaruvchi **6 omil** (vazn + holat + nima kuzatish kerak), 8 ta korrelyatsiya (DXY, real yield, kumush, BTC…) |
+| **04 Kalendar** | 10 xil takrorlanuvchi hodisa: vaqt, ta'sir darajasi, **nega muhim** va **qanday savdo qilish** — countdown bilan |
+| **05 Sessiyalar** | Asia / London / NY / Late-NY: bugungi range, 20 kunlik o'rtacha, faol sessiya indikatori, o'rtacha range diagrammasi |
+| **06 Darajalar** | Klassik pivotlar (R1–R3, S1–S3), sessiya ekstremumlari, 20/50 kunlik va yillik darajalar — narxgacha masofa % bilan |
+| **07 Playbook** | 6 ta asosiy qoida, **ATR asosida risk modeli** (entry/stop/target/lot), trigger → harakat matritsasi, savdo oldidan checklist |
+| **08 Bozor mavzulari** | Demo headline feed + pozitsiya taqsimoti va xulosa |
 
-## Tez ishga tushirish
+Eski trading-journal to'plami `journal/` papkasida saqlanib qolgan (5 sahifa: dashboard, trades,
+analytics, journal, pricing) — terminaldan havolalar bor.
 
-```bash
-# 1-usul: Python
-python3 -m http.server 8000
+## Nima uchun "aniq" tahlil
 
-# 2-usul: Node
-npx serve .
-```
-
-So'ng brauzerda `http://localhost:8000` ni oching.
-Fayllarni to'g'ridan-to'g'ri ikki marta bosib (file://) ochish ham ishlaydi, lekin lokal server tavsiya etiladi.
-
-## Nimalar ishlaydi (demo emas, haqiqiy)
-
-- **UZ / EN til almashtirish** — yuqori o'ng burchakdagi `UZ | EN`. Tanlov `localStorage`da saqlanadi.
-- **Savdo qo'shish** — `+ Savdo qo'shish` tugmasi. Kiritilgan savdo barcha sahifalardagi statistikaga qo'shiladi
-  (sof foyda, win rate, profit factor, kalendar, grafiklar).
-- **Jurnal yozuvi qo'shish** — matn, kayfiyat va teglar bilan; teg filtri avtomatik yangilanadi.
-- **CSV eksport** — barcha savdolar jadvali `.csv` faylga chiqadi.
-- **Kalendar** — har kuni P&L intensivligi bo'yicha ranglanadi, hover'da aniq summa.
-- **Grafiklar** — barchasi qo'lda yozilgan SVG komponentlar: hover, tooltip, crosshair, resize'da qayta chizish.
-- **Responsive** — 980px dan pastda sidebar drawer'ga aylanadi (burger tugmasi).
+- **Ko'p taymfreym kelishuvi**: D1 tuzilma + H4 yo'nalish + H1 kirish. Kartalar avtomatik BULL/BEAR/Neytral beradi.
+- **Bias dvigateli** — 6 ta omil vaznli ovoz berish orqali bitta ball (0–100) beradi:
+  D1 trend (25), H4 trend (20), D1 RSI (15), MACD hist (15), ADX (10), pivot holati (15).
+  `>65% = faqat long`, `<35% = faqat short`.
+- **Risk modeli haqiqiy**: stop = 1.5 × ATR(14), target 2R, lot hajmi 1% qoidasidan hisoblanadi.
+- **Volatillik konteksti**: ATR foizda, Bollinger kengayishi, ADX trend kuchi — bitta jadvalda.
 
 ## Fayl tuzilishi
 
 ```
 .
-├── index.html            # Dashboard
-├── trades.html           # Savdolar tarixi
-├── analytics.html        # Tahlil
-├── journal.html          # Jurnal
-├── pricing.html          # Tariflar
+├── index.html                  # XAUUSD terminali (8 bo'lim)
+├── journal/                    # Trading journal to'plami
+│   ├── index.html  trades.html  analytics.html  journal.html  pricing.html
 └── assets/
-    ├── favicon.svg
     ├── css/
-    │   └── styles.css    # Dizayn tizimi: tokenlar, komponentlar, layout, responsive
+    │   ├── styles.css          # umumiy dizayn tokenlari
+    │   └── terminal.css        # terminal layout/komponentlar
     └── js/
-        ├── i18n.js       # UZ/EN lug'ati + til almashtirish
-        ├── data.js       # Demo ma'lumot generatori + statistika dvigateli
-        ├── charts.js     # SVG chartlar: line, bars, donut, sparkline + formatlash
-        ├── shell.js      # Sidebar, topbar, modal, toast, eksport
-        ├── dashboard.js
-        ├── trades.js
-        ├── analytics.js
-        ├── journal.js
-        └── pricing.js
+        ├── xau-data.js         # narx dvigateli: 400 kunlik D1 + intraday, indikatorlar, pivotlar, eventlar, driverlar
+        ├── pricechart.js       # shamli grafik + MACD/RSI panellari + gauge
+        ├── term-i18n.js        # terminal UZ/EN lug'ati
+        ├── terminal.js         # terminal sahifasi logikasi
+        ├── i18n.js  data.js  charts.js  shell.js   # journal to'plami
+        └── dashboard.js trades.js analytics.js journal.js pricing.js
 ```
+
+## Ma'lumot modeli
+
+`xau-data.js` **deterministik seed** (20261128) bilan ishlaydi — har reload'da bir xil tarix.
+- 400 kunlik D1 shamlar (regime switching: trend → range, volatillik klasterlari)
+- M5…H4 seriyalar D1 bilan **mos** (intraday OHLC har doim kunlik diapazon ichida)
+- Indikatorlar: SMA/EMA, RSI, ATR, MACD, Bollinger, Stochastic, ADX — barchasi qo'lda yozilgan
+- Pivotlar oldingi kunning H/L/C asosida
+
+Haqiqiy narxga ulash uchun faqat `X.series()` / `X.snapshot()` ni API bilan almashtirish kifoya —
+UI kodi o'zgarmaydi.
 
 ## Sozlash
 
-### Ranglar va brend
-
-Barcha ranglar `assets/css/styles.css` boshidagi CSS o'zgaruvchilarida:
-
 ```css
-:root {
-  --green: #14f0a4;   /* foyda / asosiy aksent */
-  --red:   #ff5470;   /* zarar */
-  --violet:#8b5cff;   /* ikkinchi aksent */
-  --bg:    #07080c;
-}
+:root { --green:#14f0a4; --red:#ff5470; --violet:#8b5cff; --amber:#ffb545; }
 ```
 
-Faqat shu qiymatlarni almashtirsangiz, butun sayt (grafiklar ham) yangi brendga o'tadi.
-Diagramma ranglari `assets/js/*.js` ichida `#14f0a4` ko'rinishida uchraydi.
-
-### Demo ma'lumot
-
-`assets/js/data.js`:
-- `START_BALANCE` — boshlang'ich balans (25000).
-- `SYMBOLS`, `SETUPS`, `SETUP_BIAS` — instrumentlar, strategiyalar va ularning "haqiqatga o'xshash" win-rate'i.
-- `mulberry32(20261028)` — deterministik seed: har reload'da bir xil ma'lumot chiqadi. O'zgartirsangiz, yangi tarix generatsiya qilinadi.
-
-Hozirgi demo: **210 savdo, 49% win rate, profit factor 1.25, maks. drawdown 10.1%, sof +$5,550** —
-real treyder natijasiga o'xshash, sun'iy "hamma savdo foydali" ko'rinishidan qochilgan.
-
-### Saqlanadigan kalitlar (localStorage)
-
-| Kalit | Ma'nosi |
-|---|---|
-| `nexora.lang` | tanlangan til (`uz` / `en`) |
-| `nexora.userTrades` | foydalanuvchi qo'shgan savdolar |
-| `nexora.journal` | foydalanuvchi jurnal yozuvlari |
-| `nexora.rules` | bugungi bajarilgan qoidalar |
-| `nexora.mood-YYYY-MM-DD` | kunlik kayfiyat |
-
-Demo ma'lumotni tozalash: brauzer DevTools → Application → Local Storage → sayt domenini tozalash.
-
-## Keyingi qadamlar (real backend)
-
-1. **Supabase** (loyihada allaqachon ulangan): `users`, `accounts`, `trades`, `journal_entries` jadvallari —
-   `data.js` dagi funksiyalarni (`trades()`, `addTrade()`, `journal()`) Supabase so'rovlari bilan almashtirish kifoya.
-2. **Auth** — Supabase Auth (email + Google), `user-chip` blokiga haqiqiy foydalanuvchi.
-3. **Broker sync** — Binance/Bybit API yoki MetaTrader statement import (CSV parser tayyor).
-4. **Deploy** — Vercel / Netlify / GitHub Pages: build qadami yo'q, shunchaki papkani yuklash.
+Savdo qoidalari, risk foizi va checklist `assets/js/terminal.js` → `renderPlaybook()` ichida.
+Hodisalar ro'yxati `xau-data.js` → `EVENTS`, fundamental omillar → `DRIVERS`.
 
 ## Eslatma
 
-Bu demo. Barcha savdo ma'lumotlari generatsiya qilingan va brauzerda saqlanadi.
-Trading yuqori risk bilan bog'liq — o'tgan natijalar kelajakni kafolatlamaydi.
+Bu demo: narxlar simulyatsiya qilingan, ma'lumotlar brauzerda saqlanadi. Savdo tavsiyasi emas.
+Trading yuqori risk bilan bog'liq.

@@ -3,159 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nexora — Dashboard</title>
-  <meta name="description" content="Nexora — professional trading journal va statistika paneli.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>XAUUSD Terminal — Nexora</title>
+  <meta name="description" content="XAUUSD professional tahlil terminali: texnik + fundamental tahlil, iqtisodiy kalendar, sessiyalar, darajalar va savdo playbook.">
   <meta name="theme-color" content="#07080c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/terminal.css">
 </head>
 <body>
-  <div class="app" data-page="dashboard">
-    <aside class="sidebar" id="sidebar"></aside>
+<div class="term">
 
-    <div class="main">
-      <header class="topbar" id="topbar"></header>
+  <!-- ============ ticker strip ============ -->
+  <div class="ticker" id="ticker"></div>
 
-      <div class="content">
-        <section class="grid kpis" id="kpis"></section>
+  <!-- ============ nav ============ -->
+  <nav class="term-nav">
+    <a class="term-brand" href="index.html"><span>◆</span>XAU<span>TERMINAL</span></a>
+    <a href="#overview" class="on" data-spy="overview" data-t="t.nav.overview"></a>
+    <a href="#technical" data-spy="technical" data-t="t.nav.technical"></a>
+    <a href="#fundamental" data-spy="fundamental" data-t="t.nav.fundamental"></a>
+    <a href="#calendar" data-spy="calendar" data-t="t.nav.calendar"></a>
+    <a href="#sessions" data-spy="sessions" data-t="t.nav.sessions"></a>
+    <a href="#levels" data-spy="levels" data-t="t.nav.levels"></a>
+    <a href="#playbook" data-spy="playbook" data-t="t.nav.playbook"></a>
+    <div class="spacer"></div>
+    <div class="seg" id="langSwitch">
+      <button data-lang="uz">UZ</button><button data-lang="en">EN</button>
+    </div>
+    <a href="journal/index.html" class="btn btn-sm" data-t="t.nav.suite" style="margin-left:6px"></a>
+  </nav>
 
-        <section class="two-col mt16">
-          <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <div class="card-title-row">
-                  <h3 data-i18n="dash.equity"></h3>
-                  <span class="badge green"><i class="dot"></i>Live</span>
+  <div class="term-wrap">
+    <!-- ============ rail ============ -->
+    <aside class="rail">
+      <div class="rail-label" data-t="t.rail.analysis"></div>
+      <a href="#overview" class="on" data-spy="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="t.nav.overview"></span></a>
+      <a href="#technical" data-spy="technical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg><span data-t="t.nav.technical"></span></a>
+      <a href="#fundamental" data-spy="fundamental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5m0 14h16"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="13" y="7" width="3" height="9" rx="1"/></svg><span data-t="t.nav.fundamental"></span></a>
+      <a href="#calendar" data-spy="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span data-t="t.nav.calendar"></span><span class="badge green badge-mini" id="eventCount">0</span></a>
+      <a href="#sessions" data-spy="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-2M12 3v2"/></svg><span data-t="t.nav.sessions"></span></a>
+      <a href="#levels" data-spy="levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h18M3 16h18M6 5v6M18 13v6"/></svg><span data-t="t.nav.levels"></span></a>
+      <a href="#playbook" data-spy="playbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span data-t="t.nav.playbook"></span></a>
+
+      <div class="rail-label" data-t="t.rail.tools"></div>
+      <a href="#news" data-spy="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h13v14H4z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg><span data-t="t.newsTitle"></span></a>
+      <a href="journal/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4.5A2.5 2.5 0 016.5 2H20v18H6.5A2.5 2.5 0 004 22z"/><path d="M4 17.5h16"/></svg><span data-t="t.footer.suite"></span></a>
+    </aside>
+
+    <!-- ============ main ============ -->
+    <main class="term-main">
+
+      <!-- ---------- OVERVIEW ---------- -->
+      <section class="sect" id="overview">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">01</span><span data-t="t.overview"></span></h2>
+            <p data-t="t.overviewSub"></p>
+          </div>
+          <div class="toggle-chips" id="heroChips"></div>
+        </div>
+
+        <div class="g-side">
+          <div class="card chart-shell reveal">
+            <div class="chart-top">
+              <div class="chart-price">
+                <span class="p" id="cpPrice">—</span>
+                <span class="d" id="cpChange">—</span>
+              </div>
+              <div class="chart-ohlc" id="cpOhlc"></div>
+              <div class="chart-tools">
+                <div class="tf-group" id="tfGroup">
+                  <button data-tf="M5">M5</button>
+                  <button data-tf="M15">M15</button>
+                  <button data-tf="M30">M30</button>
+                  <button data-tf="H1" class="on">H1</button>
+                  <button data-tf="H4">H4</button>
+                  <button data-tf="D1">D1</button>
                 </div>
-                <p id="equitySub"></p>
-              </div>
-              <div class="seg" id="rangeSeg">
-                <button data-days="30" data-i18n="common.days30"></button>
-                <button data-days="90" data-i18n="common.days90"></button>
-                <button data-days="0" class="on" data-i18n="common.allTime"></button>
               </div>
             </div>
-            <div class="equity-head">
-              <div>
-                <div class="equity-balance num" id="balanceNow">$0</div>
-                <div class="equity-meta mt8" id="equityMeta"></div>
+            <div class="price-chart" id="priceChart"></div>
+            <div class="level-strip" id="levelStrip"></div>
+            <div class="osc-row">
+              <div class="osc">
+                <div class="osc-head"><span data-t="t.osc.macd"></span><b id="macdVal">—</b></div>
+                <div class="osc-host" id="macdPane"></div>
+              </div>
+              <div class="osc">
+                <div class="osc-head"><span data-t="t.osc.rsi"></span><b id="rsiVal">—</b></div>
+                <div class="osc-host" id="rsiPane"></div>
               </div>
             </div>
-            <div class="chart-host" id="equityChart" style="height:252px"></div>
           </div>
 
+          <div class="stack" style="display:flex;flex-direction:column;gap:14px">
+            <div class="card bias-card reveal">
+              <div class="card-head" style="margin-bottom:10px">
+                <div>
+                  <h3 data-t="t.bias.title"></h3>
+                  <p data-t="t.bias.sub"></p>
+                </div>
+              </div>
+              <div class="bias-gauge">
+                <div class="bias-dial" id="biasDial">
+                  <div class="val"><b id="biasScore">—</b><span data-t="t.bias.score"></span></div>
+                </div>
+                <div>
+                  <div class="bias-verdict" id="biasVerdict">—</div>
+                  <div class="bias-sub" id="biasHint"></div>
+                </div>
+              </div>
+              <div class="vote-list" id="biasVotes"></div>
+            </div>
+
+            <div class="card reveal">
+              <div class="card-head" style="margin-bottom:10px">
+                <div><h3 data-t="t.cal.next"></h3><p id="nextEventSub"></p></div>
+              </div>
+              <div id="nextEvents"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- TECHNICAL ---------- -->
+      <section class="sect" id="technical">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">02</span><span data-t="t.techTitle"></span></h2>
+            <p data-t="t.techSub"></p>
+          </div>
+        </div>
+        <div class="g3" id="tfCards"></div>
+        <div class="g2" style="margin-top:14px">
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.winLoss"></h3>
-                <p data-i18n="dash.winLossSub"></p>
-              </div>
-            </div>
-            <div class="chart-host" id="winLossChart" style="height:190px"></div>
-            <div class="legend-grid" id="winLossLegend"></div>
-            <div class="stat-rows" id="winLossStats"></div>
+            <div class="card-head"><div><h3 id="indTitle">Indikatorlar</h3><p id="indSub"></p></div></div>
+            <div id="indTable"></div>
           </div>
-        </section>
-
-        <section class="two-col mt16">
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.recent"></h3>
-                <p data-i18n="page.trades.sub"></p>
-              </div>
-              <a class="btn btn-sm" href="trades.html" data-i18n="dash.viewAll"></a>
-            </div>
-            <div class="table-wrap">
-              <table class="dt compact">
-                <thead>
-                  <tr>
-                    <th data-i18n="common.symbol"></th>
-                    <th data-i18n="common.side"></th>
-                    <th data-i18n="common.setup"></th>
-                    <th data-i18n="common.date"></th>
-                    <th class="right" data-i18n="common.r"></th>
-                    <th class="right" data-i18n="common.pnl"></th>
-                  </tr>
-                </thead>
-                <tbody id="recentRows"></tbody>
-              </table>
-            </div>
+            <div class="card-head"><div><h3 id="structTitle" data-t="t.levelsTitle"></h3><p data-t="t.levelsSub"></p></div></div>
+            <div class="lvl-grid" id="structLevels"></div>
           </div>
+        </div>
+      </section>
 
+      <!-- ---------- FUNDAMENTAL ---------- -->
+      <section class="sect" id="fundamental">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">03</span><span data-t="t.fundTitle"></span></h2>
+            <p data-t="t.fundSub"></p>
+          </div>
+        </div>
+        <div class="g3" id="driverGrid"></div>
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><div><h3 data-t="t.corr.title"></h3><p data-t="t.corr.sub"></p></div></div>
+          <div class="g2" id="corrGrid"></div>
+        </div>
+      </section>
+
+      <!-- ---------- CALENDAR ---------- -->
+      <section class="sect" id="calendar">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">04</span><span data-t="t.calTitle"></span></h2>
+            <p data-t="t.calSub"></p>
+          </div>
+          <div class="seg" id="impactFilter">
+            <button class="on" data-impact="all" data-t="t.cal.all"></button>
+            <button data-impact="high" data-t="t.cal.onlyHigh"></button>
+          </div>
+        </div>
+        <div class="card reveal" style="padding:14px">
+          <div id="eventList"></div>
+        </div>
+      </section>
+
+      <!-- ---------- SESSIONS ---------- -->
+      <section class="sect" id="sessions">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">05</span><span data-t="t.sessTitle"></span></h2>
+            <p data-t="t.sessSub"></p>
+          </div>
+          <span class="badge green" id="utcClock"><i class="dot"></i>—</span>
+        </div>
+        <div class="sess-grid" id="sessGrid"></div>
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><div><h3 id="sessChartTitle"></h3><p id="sessChartSub"></p></div></div>
+          <div class="chart-host" id="sessChart" style="height:220px"></div>
+        </div>
+      </section>
+
+      <!-- ---------- LEVELS ---------- -->
+      <section class="sect" id="levels">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">06</span><span data-t="t.levelsTitle"></span></h2>
+            <p data-t="t.levelsSub"></p>
+          </div>
+          <span class="badge" id="priceBadge"></span>
+        </div>
+        <div class="g3">
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.calendar"></h3>
-                <p id="calSub"></p>
-              </div>
-              <span class="badge" id="calMonth"></span>
-            </div>
-            <div class="cal" id="calendar"></div>
-            <div class="legend-grid mt16" style="grid-template-columns:repeat(3,1fr)">
-              <span><i style="background:rgba(20,240,164,.55)"></i><span id="calPos">0</span></span>
-              <span><i style="background:rgba(255,84,112,.5)"></i><span id="calNeg">0</span></span>
-              <span><i style="background:rgba(255,255,255,.14)"></i><span id="calFlat">0</span></span>
-            </div>
+            <div class="card-head"><div><h3 data-t="t.levels.pivot"></h3><p id="pivotSub"></p></div></div>
+            <div id="pivotList"></div>
           </div>
-        </section>
-
-        <section class="three-col mt16">
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.symbols"></h3>
-                <p data-i18n="dash.symbolsSub"></p>
-              </div>
-            </div>
-            <div class="chart-host" id="symbolChart" style="height:236px"></div>
+            <div class="card-head"><div><h3 data-t="t.levels.session"></h3><p id="sesLvlSub"></p></div></div>
+            <div id="sesLvlList"></div>
           </div>
-
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.setups"></h3>
-                <p data-i18n="dash.setupsSub"></p>
-              </div>
-            </div>
-            <div class="breakdown" id="setupList"></div>
+            <div class="card-head"><div><h3 data-t="t.levels.week"></h3><p id="weekSub"></p></div></div>
+            <div id="weekList"></div>
           </div>
+        </div>
+      </section>
 
+      <!-- ---------- PLAYBOOK ---------- -->
+      <section class="sect" id="playbook">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">07</span><span data-t="t.playTitle"></span></h2>
+            <p data-t="t.playSub"></p>
+          </div>
+        </div>
+        <div class="g2">
           <div class="card reveal">
-            <div class="card-head">
-              <div>
-                <h3 data-i18n="dash.discipline"></h3>
-                <p data-i18n="dash.disciplineSub"></p>
-              </div>
-              <span class="badge green" id="discBadge">—</span>
-            </div>
-            <div class="gauge-wrap">
-              <div style="flex:1">
-                <div class="gauge-num num" id="discScore">0<small>/100</small></div>
-                <div class="gauge-track"><div class="gauge-fill" id="discFill" style="width:0%"></div></div>
-              </div>
-            </div>
-            <div class="stat-rows" id="discRows"></div>
+            <div class="card-head"><div><h3 data-t="t.play.rules"></h3></div></div>
+            <div id="rulesList"></div>
           </div>
-        </section>
-      </div>
+          <div class="card reveal">
+            <div class="card-head"><div><h3 data-t="t.play.risk"></h3></div></div>
+            <div id="riskBox"></div>
+          </div>
+        </div>
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><div><h3 data-t="t.play.scen"></h3><p id="scenSub"></p></div></div>
+          <div style="overflow-x:auto"><table class="matrix" id="scenTable"></table></div>
+        </div>
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><div><h3 data-t="t.play.checklist"></h3></div></div>
+          <div id="checklist"></div>
+        </div>
+      </section>
 
-      <footer class="footer">
-        <span>© <span class="year"></span> Nexora · <span data-i18n="footer.rights"></span></span>
-        <span class="links">
-          <a href="pricing.html" data-i18n="nav.pricing"></a>
-          <a href="journal.html" data-i18n="nav.journal"></a>
-          <a href="analytics.html" data-i18n="nav.analytics"></a>
+      <!-- ---------- NEWS / THEMES ---------- -->
+      <section class="sect" id="news">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">08</span><span data-t="t.newsTitle"></span></h2>
+            <p data-t="t.newsSub"></p>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card reveal"><div class="card-head"><div><h3>Headlines</h3><p>Demo feed</p></div></div><div class="feed" id="newsFeed"></div></div>
+          <div class="card reveal"><div class="card-head"><div><h3>Sentiment</h3><p id="sentSub"></p></div></div><div id="sentBox"></div></div>
+        </div>
+      </section>
+
+      <footer class="term-foot">
+        <span>© <span class="year"></span> Nexora · <span data-t="t.footer.note"></span></span>
+        <span class="links" style="display:flex;gap:14px">
+          <a href="journal/index.html" data-t="t.footer.suite"></a>
+          <a href="journal/trades.html">Trades</a>
+          <a href="journal/analytics.html">Analytics</a>
+          <a href="journal/pricing.html">Pricing</a>
         </span>
       </footer>
-    </div>
+    </main>
   </div>
+</div>
 
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/charts.js"></script>
-  <script src="assets/js/shell.js"></script>
-  <script src="assets/js/dashboard.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/xau-data.js"></script>
+<script src="assets/js/pricechart.js"></script>
+<script src="assets/js/term-i18n.js"></script>
+<script src="assets/js/terminal.js"></script>
 </body>
 </html>
