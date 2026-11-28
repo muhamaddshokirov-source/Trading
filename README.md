@@ -12,6 +12,26 @@ Lokal: `python3 -m http.server 8000` → http://localhost:8000
 
 GitHub CDN: https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html
 
+## 🚀 Deploy (Render — 2 daqiqa)
+
+Sayt to'liq statik: **build buyrug'i yo'q, runtime yo'q** — Render'ning Static Site turiga to'g'ridan-to'g'ri tushadi.
+
+**1-usul — bir bosishda (Blueprint):**
+> https://render.com/deploy?repo=https://github.com/muhamaddshokirov-source/Trading
+
+`render.yaml` repoda bor — Render repo'ni o'qib, branch, publish path va header'larni o'zi sozlaydi.
+
+**2-usul — qo'lda (Dashboard):**
+1. Render → **New** → **Static Site**
+2. Repo: `muhamaddshokirov-source/Trading`, branch: `arena/e6321f12-trading`
+3. **Build Command:** *(bo'sh qoldiring)*
+4. **Publish Directory:** `.`
+5. **Create Static Site** → 2–3 daqiqada URL tayyor: `https://xauusd-terminal.onrender.com`
+
+Keyingi har `git push` avtomatik deploy bo'ladi (`autoDeploy: true`).
+
+Boshqa variantlar: Netlify (Drag & drop yoki `netlify deploy --prod`), Vercel (`vercel --prod`, Framework: Other, Output: `.`), GitHub Pages (`Settings → Pages → Source: GitHub Actions`).
+
 ## Sahifalar
 
 | Bo'lim | Nima bor |

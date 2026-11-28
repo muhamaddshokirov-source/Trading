@@ -1,0 +1,27 @@
+# Render Blueprint — statik sayt (build qadami yo'q)
+# Deploy: https://render.com/deploy?repo=https://github.com/muhamaddshokirov-source/Trading
+services:
+  - type: web
+    name: xauusd-terminal
+    runtime: static
+    branch: arena/e6321f12-trading
+    buildCommand: ""
+    staticPublishPath: .
+    autoDeploy: true
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+    routes:
+      - type: rewrite
+        source: /journal
+        destination: /journal/index.html
+      - type: rewrite
+        source: /journal/
+        destination: /journal/index.html
