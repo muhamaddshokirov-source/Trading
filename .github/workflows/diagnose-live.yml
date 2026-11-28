@@ -4,7 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: ["arena/e6321f12-trading"]
-    paths-ignore: ["diagnose-live.txt", "verify-live.txt", "deploy-status.txt"]
+    paths-ignore:
+      - "diagnose-live.txt"
+      - "verify-live.txt"
+      - "deploy-status.txt"
 
 permissions:
   contents: write
