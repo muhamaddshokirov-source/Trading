@@ -1,0 +1,48 @@
+name: Diagnose live site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/e6321f12-trading"]
+    paths-ignore: ["diagnose-live.txt", "verify-live.txt", "deploy-status.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe many paths
+        run: |
+          set +e
+          OUT="diagnose-live.txt"
+          B="https://xauusd-terminal.onrender.com"
+          : > $OUT
+          echo "time=$(date -u +%FT%TZ)" >> $OUT
+          echo "=== DNS ===" >> $OUT
+          getent hosts xauusd-terminal.onrender.com >> $OUT 2>&1
+          echo "=== roots ===" >> $OUT
+          for p in "" "/" "/index.html" "/xauusd-terminal.html" "/README.md" "/render.yaml" "/journal/" "/assets/favicon.svg"; do
+            printf "%-28s " "$p" >> $OUT
+            curl -sSL -m 45 -o /tmp/b -w 'HTTP=%{http_code} SIZE=%{size_download} TYPE=%{content_type}\n' "$B$p" >> $OUT
+          done
+          echo "=== must-revalidate retry (CDN uxlab qolgan bo'lishi mumkin) ===" >> $OUT
+          for i in 1 2 3; do
+            printf "try %s: " "$i" >> $OUT
+            curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} TIME=%{time_total}s\n' "$B/" >> $OUT
+            sleep 5
+          done
+          echo "=== render.yaml actually deployed ===" >> $OUT
+          curl -sSL -m 30 "$B/render.yaml" -o /tmp/r.yaml -w 'HTTP=%{http_code}\n' >> $OUT
+          grep staticPublishPath /tmp/r.yaml >> $OUT 2>/dev/null
+          cat $OUT
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "diag-bot"; git config user.email "bot@users.noreply.github.com"
+          [ -f diagnose-live.txt ] || echo "none" > diagnose-live.txt
+          git add diagnose-live.txt
+          git commit -m "chore: live diagnostics [skip ci]" || echo "no changes"
+          git push || echo "push failed"
