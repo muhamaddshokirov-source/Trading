@@ -1,0 +1,49 @@
+name: Verify live site
+
+# Deploy bo'lgandan keyin saytni tashqi tomondan tekshiradi (runner interneti to'liq).
+# Natija: verify-live.txt (repo'ga commit qilinadi).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/e6321f12-trading"]
+    paths-ignore: ["verify-live.txt", "deploy-status.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe live site
+        run: |
+          set +e
+          OUT="verify-live.txt"
+          : > $OUT
+          echo "time=$(date -u +%FT%TZ)" >> $OUT
+          for BASE in "https://xauusd-terminal.onrender.com" "https://xauusd-terminal.onrender.com/index.html"; do
+            echo "=== $BASE ===" >> $OUT
+            curl -sSL -m 60 -o /tmp/body.html -D /tmp/hdr.txt -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download} TIME=%{time_total}s\n' "$BASE" >> $OUT 2>&1
+            head -c 200 /tmp/body.html >> $OUT; echo >> $OUT
+            echo "--- checks ---" >> $OUT
+            for k in "XAUUSD Terminal" "assets/css/terminal.css" "assets/js/xau-data.js" "priceChart" "term-nav"; do
+              if grep -q "$k" /tmp/body.html; then echo "OK   $k" >> $OUT; else echo "MISS $k" >> $OUT; fi
+            done
+          done
+          echo "=== subresources ===" >> $OUT
+          for p in assets/css/styles.css assets/css/terminal.css assets/js/xau-data.js assets/js/terminal.js assets/favicon.svg journal/index.html 404.html; do
+            printf "%-30s " "$p" >> $OUT
+            curl -sSL -m 30 -o /dev/null -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "https://xauusd-terminal.onrender.com/$p" >> $OUT
+          done
+          cat $OUT
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "verify-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f verify-live.txt ] || echo "no report" > verify-live.txt
+          git add verify-live.txt deploy-status.txt 2>/dev/null || true
+          git commit -m "chore: live site verification [skip ci]" || echo "no changes"
+          git push || echo "push failed"
