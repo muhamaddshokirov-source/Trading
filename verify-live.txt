@@ -1,6 +1,22 @@
-time=2026-11-29T11:13:18Z
+time=2026-11-29T11:18:31Z
+=== https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=14465 TIME=0.229238s
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>XAUUSD Terminal — Nexora</title>
+
+--- checks ---
+OK   XAUUSD Terminal
+OK   assets/css/terminal.css
+OK   assets/js/xau-data.js
+OK   priceChart
+OK   navBurger
+OK   viewport-fit=cover
 === https://xauusd-terminal.onrender.com ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.241345s
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.140035s
 Not Found
 
 --- checks ---
@@ -8,23 +24,18 @@ MISS XAUUSD Terminal
 MISS assets/css/terminal.css
 MISS assets/js/xau-data.js
 MISS priceChart
-MISS term-nav
-=== https://xauusd-terminal.onrender.com/index.html ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.119628s
-Not Found
-
---- checks ---
-MISS XAUUSD Terminal
-MISS assets/css/terminal.css
-MISS assets/js/xau-data.js
-MISS priceChart
-MISS term-nav
+MISS navBurger
+MISS viewport-fit=cover
 === subresources ===
-assets/css/styles.css          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-assets/css/terminal.css        HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-assets/js/xau-data.js          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-assets/js/terminal.js          HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-assets/favicon.svg             HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-journal/index.html             HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-404.html                       HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10
-Sun Nov 29 11:16:51 UTC 2026
+=== stages: githack ===
+assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
+assets/js/xau-data.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=26643
+assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=33665
+assets/js/pricechart.js        HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=14704
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=184205
+=== journal pages: githack ===
+index.html         HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6180
+trades.html        HTTP=200 TYPE=text/html; charset=utf-8 SIZE=3978
+analytics.html     HTTP=200 TYPE=text/html; charset=utf-8 SIZE=5011
+journal.html       HTTP=200 TYPE=text/html; charset=utf-8 SIZE=3439
+pricing.html       HTTP=200 TYPE=text/html; charset=utf-8 SIZE=7347
