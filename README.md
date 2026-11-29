@@ -6,6 +6,16 @@ sessiya tahlili, kalit darajalar va savdo playbook — hammasi bitta sahifada, U
 Sof HTML + CSS + JavaScript. Build yo'q, freymvork yo'q, **grafiklar ham o'zimizning SVG dvigatel**
 (shamlar, EMA/Bollinger, MACD, RSI, tooltip, crosshair, resize).
 
+## 📱 Telefonda ochish (QR)
+
+| | Manzil | QR |
+|---|---|---|
+| Terminal | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html | `assets/qr-mobile.png` |
+| Bitta fayl (offline) | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/xauusd-terminal.html | `assets/qr-single.png` |
+
+> Arena preview havolasi (`*.arena.site`) **faqat Arena ichida** ochiladi — telefonda 404 beradi.
+> Telefon uchun yuqoridagi public manzillarni yoki QR kodni ishlating.
+
 ## 🔗 Live demo
 
 Lokal: `python3 -m http.server 8000` → http://localhost:8000
