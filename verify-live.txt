@@ -1,6 +1,6 @@
-time=2026-11-29T11:18:31Z
+time=2026-11-29T12:15:40Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=14465 TIME=0.229238s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=14465 TIME=0.166456s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -16,7 +16,7 @@ OK   priceChart
 OK   navBurger
 OK   viewport-fit=cover
 === https://xauusd-terminal.onrender.com ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.140035s
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.105953s
 Not Found
 
 --- checks ---
