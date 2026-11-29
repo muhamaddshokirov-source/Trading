@@ -73,6 +73,14 @@
 }
 .term-brand span { color: var(--green); }
 .term-nav .spacer { flex: 1; }
+.nav-links { display: contents; }
+.nav-burger {
+  display: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; border-radius: 9px; flex: 0 0 34px;
+  border: 1px solid var(--stroke); background: rgba(255,255,255,.04); color: var(--text);
+  cursor: pointer;
+}
+.nav-burger svg { width: 17px; height: 17px; }
 
 .term-wrap { display: flex; flex: 1; min-height: 0; }
 
@@ -305,21 +313,105 @@
   .g-side { grid-template-columns: 1fr; }
   .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+
 @media (max-width: 1080px) {
   .rail { display: none; }
   .g2, .g3 { grid-template-columns: 1fr; }
   .sess-grid { grid-template-columns: repeat(2, 1fr); }
-  .price-chart { height: 380px; }
+  .price-chart { height: 400px; }
   .osc-row { grid-template-columns: 1fr; }
   .osc { border-right: 0; border-bottom: 1px solid var(--stroke); }
-  .term-nav { top: 0; }
 }
-@media (max-width: 720px) {
-  .term-main { padding: 12px 12px 30px; }
-  .g4 { grid-template-columns: 1fr; }
-  .event-row { grid-template-columns: 64px 1fr auto; }
+
+/* ---------------- phones ---------------- */
+@media (max-width: 820px) {
+  .term-nav {
+    top: 34px;                 /* sits right under the ticker */
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .term-brand { font-size: 11.5px; margin-right: 2px; }
+  .nav-burger { display: inline-flex; order: 2; }
+  .term-nav #langSwitch { order: 3; margin-left: auto; }
+  .term-nav > a.btn { display: none; }   /* journal CTA lives in the menu now */
+
+  .nav-links {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--stroke);
+    margin-top: 6px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .term-main { padding: 12px 12px 34px; }
+  .sect { margin-bottom: 22px; scroll-margin-top: 118px; }
+  .sect-head { margin-bottom: 10px; }
+  .sect-head h2 { font-size: 14px; }
+  .sect-head p { font-size: 11px; }
+
+  .chart-top { padding: 10px 12px; gap: 8px; }
+  .chart-price .p { font-size: 20px; }
+  .chart-price .d { font-size: 11px; }
+  .chart-ohlc { gap: 8px; font-size: 10px; width: 100%; }
+  .chart-tools { margin-left: 0; width: 100%; }
+  .tf-group { width: 100%; justify-content: space-between; }
+  .tf-group button { flex: 1; padding: 6px 0; font-size: 10.5px; }
+
+  .price-chart { height: 300px; }
+  .osc-host { height: 84px; }
+  .osc { padding: 8px 10px 4px; }
+  .osc-head { font-size: 9.5px; }
+
+  .level-strip { padding: 8px 12px; gap: 6px; }
+  .level-pill { font-size: 9.5px; padding: 3px 7px; }
+
+  .bias-gauge { gap: 12px; }
+  .bias-dial { width: 88px; height: 88px; flex: 0 0 88px; }
+  .bias-dial .val b { font-size: 19px; }
+
+  .event-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px; }
   .event-row .impact-cell { display: none; }
+  .event-detail { font-size: 11px; }
+
+  .sess-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+  .sess { padding: 9px; }
+  .sess .rng { font-size: 12px; }
+
   .lvl-grid { grid-template-columns: 1fr; }
-  .chart-price .p { font-size: 21px; }
-  .price-chart { height: 320px; }
+  .g4 { grid-template-columns: 1fr; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+
+  /* wide tables scroll horizontally instead of overflowing the page */
+  .matrix { font-size: 10.5px; }
+  .matrix th, .matrix td { padding: 7px 8px; white-space: normal; }
+  .matrix td:first-child { min-width: 132px; }
+  #scenTable { min-width: 480px; }
+}
+
+@media (max-width: 420px) {
+  .ticker .tick { padding: 7px 11px; }
+  .term-brand span:last-child { display: inline; }
+  .chart-price .p { font-size: 18px; }
+  .price-chart { height: 270px; }
+  .sect-num { display: none; }
+  .bias-dial { width: 78px; height: 78px; flex: 0 0 78px; }
+}
+
+/* iOS safe areas (notch / home indicator) */
+@supports (padding: max(0px)) {
+  .term-main { padding-bottom: max(34px, calc(22px + env(safe-area-inset-bottom))); }
+  .term-foot { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .ticker { padding-left: env(safe-area-inset-left); }
 }

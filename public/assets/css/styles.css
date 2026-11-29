@@ -564,3 +564,23 @@ table.dt.compact td { padding: 10px 8px; font-size: 12px; }
 @media (max-width: 860px) {
   .topbar { flex-wrap: wrap; row-gap: 8px; }
 }
+
+/* ===================== MOBILE (journal suite) ===================== */
+@media (max-width: 700px) {
+  .topbar { gap: 8px; padding: 10px 12px; }
+  .topbar #langSwitch button { padding: 6px 9px; }
+  .topbar .btn span { display: none; }          /* icon-only actions keep the row on one line */
+  .topbar .btn { padding: 7px 9px; }
+  .content { padding: 14px 12px 36px; }
+  .page-hero { margin-bottom: 14px; }
+  .page-hero h2 { font-size: 18px; }
+  .card { padding: 14px; border-radius: 14px; }
+  .kpi { padding: 13px 14px; }
+  .kpi .value { font-size: 20px; }
+  .table-wrap { margin: 0 -14px; padding: 0 14px; }
+  table.dt th, table.dt td { padding-left: 8px; padding-right: 8px; }
+  .footer { padding: 16px 12px calc(22px + env(safe-area-inset-bottom)); font-size: 10.5px; }
+  .footer .links { gap: 10px; flex-wrap: wrap; }
+  .toolbar { gap: 7px; }
+  .seg button { padding: 6px 9px; }
+}

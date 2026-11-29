@@ -21,8 +21,9 @@
   function showTip(html, x, y) {
     const t = tip();
     t.innerHTML = html;
-    t.style.left = x + "px";
-    t.style.top = y + "px";
+    const half = 110;
+    t.style.left = Math.min(Math.max(x, half), window.innerWidth - half) + "px";
+    t.style.top = Math.max(y, 90) + "px";
     t.classList.add("show");
   }
   function hideTip() { if (tipEl) tipEl.classList.remove("show"); }
@@ -34,7 +35,9 @@
     const render = () => {
       const W = host.clientWidth || 900;
       const H = host.clientHeight || 460;
-      const pad = { t: 12, r: 74, b: 22, l: 8 };
+      const narrow = W < 560;
+      const pad = { t: 12, r: narrow ? 52 : 74, b: 22, l: 8 };
+      const fs = narrow ? 8.5 : 10;
       const bars = cfg.bars || [];
       if (bars.length < 3) { clear(host); return; }
 
@@ -68,28 +71,35 @@
         const v = lo + ((hi - lo) * i) / ticks;
         const yy = y(v);
         svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: yy, y2: yy, stroke: "rgba(255,255,255,.045)", "stroke-dasharray": "2 6" }));
-        svg.appendChild(el("text", { x: W - pad.r + 8, y: yy + 3.5, fill: "#5d6577", "font-size": "10", "font-family": "Inter, sans-serif" }, v.toFixed(0)));
+        svg.appendChild(el("text", { x: W - pad.r + 6, y: yy + 3, fill: "#5d6577", "font-size": String(fs), "font-family": "Inter, sans-serif" }, v.toFixed(0)));
       }
 
       // ---- time axis
-      const labelEvery = Math.max(1, Math.ceil(n / 8));
+      const labelEvery = Math.max(1, Math.ceil(n / (narrow ? 4 : 8)));
       visible.forEach((b, i) => {
         if (i % labelEvery !== 0) return;
         const lbl = cfg.tf === "D1" ? F.date(b.date, "md") : (b.time || "");
-        svg.appendChild(el("text", { x: x(i), y: H - 6, fill: "#5d6577", "font-size": "9.5", "text-anchor": "middle", "font-family": "Inter, sans-serif" }, lbl));
+        svg.appendChild(el("text", { x: x(i), y: H - 6, fill: "#5d6577", "font-size": String(narrow ? 8 : 9.5), "text-anchor": "middle", "font-family": "Inter, sans-serif" }, lbl));
       });
 
-      // ---- horizontal levels
-      (cfg.levels || []).forEach((lv) => {
-        if (lv.value < lo || lv.value > hi) return;
+      // ---- horizontal levels (labels only where they won't collide)
+      const levelList = (cfg.levels || []).filter((lv) => lv.value >= lo && lv.value <= hi);
+      const labelYs = [];
+      levelList.forEach((lv, idx) => {
         const yy = y(lv.value);
         svg.appendChild(el("line", {
           x1: pad.l, x2: W - pad.r, y1: yy, y2: yy,
           stroke: lv.color, "stroke-width": lv.strong ? 1.3 : 1,
-          "stroke-dasharray": lv.dashed === false ? "none" : "5 5", opacity: lv.opacity || 0.65
+          "stroke-dasharray": lv.dashed === false ? "none" : "5 5", opacity: lv.opacity || 0.6
         }));
-        const label = `${lv.label} ${lv.value.toFixed(2)}`;
-        svg.appendChild(el("text", { x: pad.l + 4, y: yy - 4, fill: lv.color, "font-size": "9.5", "font-weight": "600", opacity: ".95", "font-family": "Inter, sans-serif" }, label));
+        const wants = lv.strong || !narrow || idx === 0;
+        const collides = labelYs.some((ly) => Math.abs(ly - yy) < (narrow ? 26 : 14));
+        if (!wants || collides) return;
+        labelYs.push(yy);
+        svg.appendChild(el("text", {
+          x: pad.l + 4, y: yy - 4, fill: lv.color, "font-size": String(narrow ? 8.5 : 9.5),
+          "font-weight": "600", opacity: ".95", "font-family": "Inter, sans-serif"
+        }, `${lv.label} ${lv.value.toFixed(narrow ? 0 : 2)}`));
       });
 
       // ---- candles
@@ -138,15 +148,16 @@
       const ly = y(lastBar.c);
       const up = lastBar.c >= lastBar.o;
       svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: ly, y2: ly, stroke: up ? upC : dnC, "stroke-width": ".8", "stroke-dasharray": "2 3", opacity: ".55" }));
-      svg.appendChild(el("rect", { x: W - pad.r + 2, y: ly - 9, width: 68, height: 18, rx: 3, fill: up ? "rgba(20,240,164,.18)" : "rgba(255,84,112,.18)", stroke: up ? upC : dnC, "stroke-width": ".8" }));
-      svg.appendChild(el("text", { x: W - pad.r + 36, y: ly + 4, fill: up ? upC : dnC, "font-size": "10.5", "font-weight": "700", "text-anchor": "middle", "font-family": "Inter, sans-serif" }, lastBar.c.toFixed(2)));
+      const tagW = narrow ? 46 : 68;
+      svg.appendChild(el("rect", { x: W - pad.r + 2, y: ly - 8, width: tagW, height: 16, rx: 3, fill: up ? "rgba(20,240,164,.18)" : "rgba(255,84,112,.18)", stroke: up ? upC : dnC, "stroke-width": ".8" }));
+      svg.appendChild(el("text", { x: W - pad.r + 2 + tagW / 2, y: ly + 3.5, fill: up ? upC : dnC, "font-size": String(narrow ? 8.5 : 10.5), "font-weight": "700", "text-anchor": "middle", "font-family": "Inter, sans-serif" }, lastBar.c.toFixed(narrow ? 0 : 2)));
 
       // ---- crosshair layer
       const crossV = el("line", { x1: 0, x2: 0, y1: pad.t, y2: pad.t + innerH, stroke: "rgba(255,255,255,.28)", "stroke-dasharray": "3 3", opacity: "0" });
       const crossH = el("line", { x1: pad.l, x2: W - pad.r, y1: 0, y2: 0, stroke: "rgba(255,255,255,.28)", "stroke-dasharray": "3 3", opacity: "0" });
       svg.appendChild(crossV); svg.appendChild(crossH);
-      const hoverTag = el("rect", { x: W - pad.r + 2, y: 0, width: 68, height: 16, rx: 3, fill: "rgba(255,255,255,.14)", opacity: "0" });
-      const hoverTxt = el("text", { x: W - pad.r + 36, y: 11.5, fill: "#eaf0f7", "font-size": "10", "text-anchor": "middle", opacity: "0", "font-family": "Inter, sans-serif" }, "");
+      const hoverTag = el("rect", { x: W - pad.r + 2, y: 0, width: tagW, height: 15, rx: 3, fill: "rgba(255,255,255,.14)", opacity: "0" });
+      const hoverTxt = el("text", { x: W - pad.r + 2 + tagW / 2, y: 11, fill: "#eaf0f7", "font-size": String(narrow ? 8.5 : 10), "text-anchor": "middle", opacity: "0", "font-family": "Inter, sans-serif" }, "");
       svg.appendChild(hoverTag); svg.appendChild(hoverTxt);
 
       const hit = el("rect", { x: pad.l, y: pad.t, width: innerW, height: innerH, fill: "transparent" });

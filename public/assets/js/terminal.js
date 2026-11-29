@@ -64,10 +64,13 @@
     return state.extras ? emaOv.concat(bbOv) : [];
   }
 
+  function isPhone() { return window.matchMedia("(max-width: 820px)").matches; }
+
   function renderChart() {
     const fr = X.frame(state.tf);
     const s = X.snapshot();
-    const limit = Math.min(state.limit[state.tf], fr.bars.length);
+    const requested = isPhone() ? Math.round(state.limit[state.tf] * 0.55) : state.limit[state.tf];
+    const limit = Math.min(requested, fr.bars.length);
     const levels = state.extras ? [
       { label: "R1", value: s.pivot.r1, color: "#ff5470" },
       { label: "PP", value: s.pivot.pp, color: "#eaf0f7", strong: true },
@@ -605,9 +608,24 @@
     document.querySelectorAll("#langSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang()));
   }
 
+  function initMobileNav() {
+    const burger = $("navBurger");
+    const links = $("navLinks");
+    if (!burger || !links) return;
+    burger.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
     initSpy();
+    initMobileNav();
 
     document.querySelectorAll("#langSwitch button").forEach((b) => {
       b.addEventListener("click", () => { window.NX.termI18n.set(b.dataset.lang); renderAll(); });
@@ -633,6 +651,16 @@
     });
 
     setInterval(() => { renderTicker(); renderNextEvents(); }, 30000);
+
+    let wasPhone = isPhone();
+    let rt;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        const nowPhone = isPhone();
+        if (nowPhone !== wasPhone) { wasPhone = nowPhone; renderChart(); }
+      }, 180);
+    });
     document.querySelectorAll(".year").forEach((el) => { el.textContent = new Date().getFullYear(); });
   });
 })();
