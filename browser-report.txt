@@ -1,1 +1,20 @@
-no report
+--- desktop 1440x900 ---
+html class   : js-reveal
+reveal cards : 27  visible=27
+#priceChart  : 832x460 op=1  svg=true
+.bias-card    : 336x404 op=1
+.g-side      : 1184x779 op=1
+price/bias   : 2713.87 / 25%
+gauge score  : +20
+errors       : none
+
+--- phone 390x844 ---
+html class   : js-reveal
+reveal cards : 27  visible=27
+#priceChart  : 364x270 op=1  svg=true
+.bias-card    : 366x378 op=1
+.g-side      : 366x1447 op=1
+price/bias   : 2713.87 / 25%
+gauge score  : +20
+errors       : none
+
