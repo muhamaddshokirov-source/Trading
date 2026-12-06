@@ -27,7 +27,7 @@ jobs:
           : > $OUT
           echo "time=$(date -u +%FT%TZ)" >> $OUT
           GH="https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading"
-          for BASE in "$GH/index.html" "https://xauusd-terminal.onrender.com"; do
+          for BASE in "$GH/index.html" "https://xauusd-terminal-aycq.onrender.com"; do
             echo "=== $BASE ===" >> $OUT
             curl -sSL -m 60 -o /tmp/body.html -D /tmp/hdr.txt -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download} TIME=%{time_total}s\n' "$BASE" >> $OUT 2>&1
             head -c 200 /tmp/body.html >> $OUT; echo >> $OUT

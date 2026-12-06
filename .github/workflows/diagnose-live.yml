@@ -21,7 +21,7 @@ jobs:
         run: |
           set +e
           OUT="diagnose-live.txt"
-          B="https://xauusd-terminal.onrender.com"
+          B="https://xauusd-terminal-aycq.onrender.com"
           : > $OUT
           echo "time=$(date -u +%FT%TZ)" >> $OUT
           echo "=== DNS ===" >> $OUT

@@ -44,7 +44,7 @@ Sayt to'liq statik: **build buyrug'i yo'q, runtime yo'q** — Render'ning Static
 2. Repo: `muhamaddshokirov-source/Trading`, branch: `arena/e6321f12-trading`
 3. **Build Command:** *(bo'sh qoldiring)*
 4. **Publish Directory:** `.`
-5. **Create Static Site** → 2–3 daqiqada URL tayyor: `https://xauusd-terminal.onrender.com`
+5. **Create Static Site** → 2–3 daqiqada URL tayyor: `https://xauusd-terminal-aycq.onrender.com`
 
 Keyingi har `git push` avtomatik deploy bo'ladi (`autoDeploy: true`).
 
