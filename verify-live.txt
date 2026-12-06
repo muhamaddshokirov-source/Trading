@@ -1,6 +1,6 @@
-time=2026-11-29T12:15:40Z
+time=2026-12-06T13:06:22Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=14465 TIME=0.166456s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18244 TIME=0.314722s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -16,7 +16,7 @@ OK   priceChart
 OK   navBurger
 OK   viewport-fit=cover
 === https://xauusd-terminal.onrender.com ===
-HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.105953s
+HTTP=404 TYPE=text/plain; charset=utf-8 SIZE=10 TIME=0.244922s
 Not Found
 
 --- checks ---
@@ -30,9 +30,9 @@ MISS viewport-fit=cover
 === stages: githack ===
 assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=26643
-assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=33665
+assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=29100
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=14704
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=184205
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=231069
 === journal pages: githack ===
 index.html         HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6180
 trades.html        HTTP=200 TYPE=text/html; charset=utf-8 SIZE=3978
