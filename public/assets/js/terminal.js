@@ -71,6 +71,8 @@
   function isPhone() { return window.matchMedia("(max-width: 820px)").matches; }
 
   function renderChart() {
+    // section pages other than the overview simply have no chart host
+    if (!document.getElementById("priceChart")) return;
     const fr = X.frame(state.tf);
     const s = X.snapshot();
     const requested = isPhone() ? Math.round(state.limit[state.tf] * 0.55) : state.limit[state.tf];
@@ -107,6 +109,7 @@
     const sigVals = fr.macdSig.slice(-n);
     const histVals = fr.hist.slice(-n);
 
+    if (!document.getElementById("macdPane") || !document.getElementById("rsiPane")) return;
     PC.oscillator($("macdPane"), {
       lines: [
         { values: macdVals, color: "#35d0ff" },
@@ -532,19 +535,29 @@
   }
 
   /* ====================== boot ====================== */
+  // Each section page only has its own nodes. A renderer that finds nothing
+  // should be a no-op, never a fatal error that blanks the whole page.
+  function safe(name, fn) {
+    try {
+      fn();
+    } catch (err) {
+      if (window.console && console.warn) console.warn("[render:" + name + "]", err.message);
+    }
+  }
+
   function renderAll() {
-    renderTicker();
-    renderChart();
-    renderBias();
-    renderNextEvents();
-    renderStructureLevels();
-    renderDrivers();
-    renderCalendar();
-    renderSessions();
-    renderLevels();
-    renderPlaybook();
-    renderNews();
-    if (window.NX.proUI) window.NX.proUI.renderAll();
+    safe("ticker", renderTicker);
+    safe("chart", renderChart);
+    safe("bias", renderBias);
+    safe("events", renderNextEvents);
+    safe("structure", renderStructureLevels);
+    safe("drivers", renderDrivers);
+    safe("calendar", renderCalendar);
+    safe("sessions", renderSessions);
+    safe("levels", renderLevels);
+    safe("playbook", renderPlaybook);
+    safe("news", renderNews);
+    if (window.NX.proUI) safe("pro", () => window.NX.proUI.renderAll());
     window.NX.termI18n.apply();
     initReveal();
     document.querySelectorAll("#langSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang()));

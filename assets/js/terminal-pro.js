@@ -28,6 +28,7 @@
 
   /* ---------- summary gauge (semi-circular, Investing.com style) ---------- */
   function renderGauge(sum) {
+    if (!document.getElementById("sumGauge")) return;
     const svg = H.$("sumGauge");
     if (!svg) return;
     const W = 240, Hh = 150, cx = W / 2, cy = 132, r = 96;
@@ -87,6 +88,7 @@
 
   /* ---------- consensus brief text ---------- */
   function renderBrief(a) {
+    if (!document.getElementById("sumBrief")) return;
     const el = H.$("sumBrief");
     if (!el) return;
     const s = a.summary;
@@ -111,6 +113,7 @@
   const TF_ORDER = ["M5", "M15", "M30", "H1", "H4", "D1"];
 
   function renderMatrix() {
+    if (!document.getElementById("tfMatrix")) return;
     const el = H.$("tfMatrix");
     if (!el) return;
     const head = `<div class="matrix-row head">
@@ -261,6 +264,7 @@
 
   /* ---------- risk map ---------- */
   function renderRisk() {
+    if (!document.getElementById("riskGrid")) return;
     const grid = H.$("riskGrid");
     if (!grid) return;
     const s = X.snapshot();
@@ -287,6 +291,7 @@
 
   /* ---------- evidence list (why the bias) ---------- */
   function renderEvidence() {
+    if (!document.getElementById("evidenceList")) return;
     const el = H.$("evidenceList");
     if (!el) return;
     const s = X.snapshot();
@@ -336,6 +341,7 @@
 
   /* ---------- performance audit (Myfxbook metric bands) ---------- */
   function renderPerf() {
+    if (!document.getElementById("perfGrid")) return;
     const grid = H.$("perfGrid");
     if (!grid || !window.NX.data) return;
     const st = window.NX.data.stats(window.NX.data.trades());
@@ -428,16 +434,23 @@
   }
 
   /* ---------- public API ---------- */
+  function guarded(name, fn) {
+    try { fn(); } catch (e) {
+      if (window.console && console.warn) console.warn("[pro:" + name + "]", e.message);
+    }
+  }
+
+  // Section pages carry only the blocks they own: the gauge lives on
+  // technical.html, the performance audit on playbook.html, and so on.
   function renderAll() {
-    const a = P.analysis(proState.tf);
     const d1 = P.analysis("D1");
-    renderGauge(d1.summary);
-    renderBrief(d1);
-    renderMatrix();
-    renderProBody();
-    renderRisk();
-    renderEvidence();
-    renderPerf();
+    guarded("gauge", () => renderGauge(d1.summary));
+    guarded("brief", () => renderBrief(d1));
+    guarded("matrix", () => renderMatrix());
+    guarded("body", () => renderProBody());
+    guarded("risk", () => renderRisk());
+    guarded("evidence", () => renderEvidence());
+    guarded("perf", () => renderPerf());
   }
 
   function init() {

@@ -44,11 +44,15 @@ def section_blocks(html):
 
 
 def build_nav(page_file):
-    """Top nav: one anchor per page, current page marked."""
+    """Top nav: one anchor per page, current page marked.
+
+    Labels are baked in as text so the nav is readable before (and without)
+    the i18n layer; t.nav.* overrides them when the language switches.
+    """
     out = []
     for sid, f, key, uz, en in PAGES:
         cur = ' class="on"' if f == page_file else ""
-        out.append(f'<a href="{f}"{cur} data-t="{key}"></a>')
+        out.append(f'<a href="{f}"{cur} data-t="{key}">{uz}</a>')
     return "\n    ".join(out)
 
 
