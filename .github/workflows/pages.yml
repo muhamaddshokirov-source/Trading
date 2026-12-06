@@ -1,8 +1,14 @@
 name: Deploy to GitHub Pages
-# Faqat qo'lda ishga tushadi.
-# Avval: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+# Bir marta: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+# Shundan keyin har push avtomatik deploy bo'ladi.
 on:
   workflow_dispatch:
+  push:
+    branches: ["arena/e6321f12-trading"]
+    paths-ignore:
+      - "verify-live.txt"
+      - "diagnose-live.txt"
+      - "deploy-status.txt"
 
 permissions:
   contents: read
@@ -24,6 +30,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
       - id: deployment
         uses: actions/deploy-pages@v4
