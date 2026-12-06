@@ -542,7 +542,54 @@
     renderNews();
     if (window.NX.proUI) window.NX.proUI.renderAll();
     window.NX.termI18n.apply();
+    initReveal();
     document.querySelectorAll("#langSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang()));
+  }
+
+  /* ============================================================
+     reveal-on-scroll
+     .reveal starts at opacity:0 (styles.css). Until every card is
+     marked ".in" the page looks empty. shell.js used to do this but
+     the terminal page does not load it, so the whole overview was
+     invisible. Reveal immediately, then only animate what is unread.
+     ============================================================ */
+  function initReveal() {
+    const cards = Array.from(document.querySelectorAll(".reveal"));
+    if (!cards.length) return;
+
+    // Only opt into the hidden-start animation when we are certain we can
+    // reveal them again (observer present, motion allowed).
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      cards.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    document.documentElement.classList.add("js-reveal");
+
+    const show = (el) => el.classList.add("in");
+
+    // Safety net: never let content stay hidden if the observer never fires
+    // (older Safari, reduced-motion quirks, prerender, headless renderers).
+    cards.slice(0, 6).forEach(show);
+    setTimeout(() => cards.forEach(show), 1800);
+
+    if (!("IntersectionObserver" in window)) { cards.forEach(show); return; }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        show(en.target);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.01 });
+
+    cards.forEach((el, i) => {
+      el.style.transitionDelay = (i % 6) * 40 + "ms";
+      // anything already in view is shown synchronously on first paint
+      const r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 800)) show(el);
+      else io.observe(el);
+    });
   }
 
   function initMobileNav() {

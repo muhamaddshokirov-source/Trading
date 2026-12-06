@@ -472,8 +472,15 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } }
 
 /* ============================ REVEAL ============================ */
-.reveal { opacity: 0; transform: translateY(10px); }
-.reveal.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+/* Fail-open: content is visible by default. The .js-reveal class is set by
+   script only when an IntersectionObserver is actually available, so a
+   missing script can never leave the page blank. */
+.reveal { opacity: 1; transform: none; }
+.js-reveal .reveal { opacity: 0; transform: translateY(10px); }
+.js-reveal .reveal.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal, .js-reveal .reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 
 /* ============================ RESPONSIVE ============================ */
 @media (max-width: 1180px) {
@@ -4635,7 +4642,54 @@ table.dt.compact td { padding: 10px 8px; font-size: 12px; }
     renderNews();
     if (window.NX.proUI) window.NX.proUI.renderAll();
     window.NX.termI18n.apply();
+    initReveal();
     document.querySelectorAll("#langSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang()));
+  }
+
+  /* ============================================================
+     reveal-on-scroll
+     .reveal starts at opacity:0 (styles.css). Until every card is
+     marked ".in" the page looks empty. shell.js used to do this but
+     the terminal page does not load it, so the whole overview was
+     invisible. Reveal immediately, then only animate what is unread.
+     ============================================================ */
+  function initReveal() {
+    const cards = Array.from(document.querySelectorAll(".reveal"));
+    if (!cards.length) return;
+
+    // Only opt into the hidden-start animation when we are certain we can
+    // reveal them again (observer present, motion allowed).
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      cards.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    document.documentElement.classList.add("js-reveal");
+
+    const show = (el) => el.classList.add("in");
+
+    // Safety net: never let content stay hidden if the observer never fires
+    // (older Safari, reduced-motion quirks, prerender, headless renderers).
+    cards.slice(0, 6).forEach(show);
+    setTimeout(() => cards.forEach(show), 1800);
+
+    if (!("IntersectionObserver" in window)) { cards.forEach(show); return; }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        show(en.target);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.01 });
+
+    cards.forEach((el, i) => {
+      el.style.transitionDelay = (i % 6) * 40 + "ms";
+      // anything already in view is shown synchronously on first paint
+      const r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 800)) show(el);
+      else io.observe(el);
+    });
   }
 
   function initMobileNav() {
