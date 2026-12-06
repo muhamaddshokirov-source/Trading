@@ -48,6 +48,14 @@ jobs:
             printf "%-30s " "$p" >> $OUT
             curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$RH/$p" >> $OUT
           done
+          echo "=== fix markers: render ===" >> $OUT
+          curl -sSL -m 45 "$RH/assets/js/terminal.js" -o /tmp/t.js
+          curl -sSL -m 45 "$RH/assets/css/styles.css" -o /tmp/s.css
+          for k in "initReveal" "js-reveal"; do
+            if grep -q "$k" /tmp/t.js; then echo "OK   terminal.js has $k" >> $OUT; else echo "MISS terminal.js has $k" >> $OUT; fi
+          done
+          if grep -q "js-reveal .reveal" /tmp/s.css; then echo "OK   styles.css fail-open reveal" >> $OUT; else echo "MISS styles.css fail-open reveal" >> $OUT; fi
+          if grep -q "\.reveal { opacity: 1" /tmp/s.css; then echo "OK   .reveal visible by default" >> $OUT; else echo "MISS .reveal visible by default" >> $OUT; fi
           echo "=== journal pages: render ===" >> $OUT
           for p in index.html trades.html analytics.html journal.html pricing.html; do
             printf "%-18s " "$p" >> $OUT
