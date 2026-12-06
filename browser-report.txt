@@ -1,20 +1,21 @@
---- desktop 1440x900 ---
-html class   : js-reveal
-reveal cards : 27  visible=27
-#priceChart  : 832x460 op=1  svg=true
-.bias-card    : 336x404 op=1
-.g-side      : 1184x779 op=1
-price/bias   : 2713.87 / 25%
-gauge score  : +20
-errors       : none
+===== desktop 1440x900 =====
+FAIL index        sec=8 cards=27 hidden=0 h=7380 active="Umumiy ko'rinish" price=2713.87 gauge=+20
+FAIL technical    sec=0 cards= 0 hidden=0 h=900 active="(none)" price=- gauge=- ERR: Failed to load resource: the server responded with a status of 404 ()
+FAIL fundamental  sec=0 cards= 0 hidden=0 h=900 active="(none)" price=- gauge=- ERR: Failed to load resource: the server responded with a status of 404 ()
+FAIL calendar     sec=0 cards= 0 hidden=0 h=900 active="(none)" price=- gauge=- ERR: Failed to load resource: the server responded with a status of 404 ()
+FAIL sessions     sec=0 cards= 0 hidden=0 h=900 active="(none)" price=- gauge=- ERR: Failed to load resource: the server responded with a status of 404 ()
+FAIL levels       sec=1 cards= 3 hidden=0 h=900 active="(none)" price=- gauge=- ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
+FAIL playbook     sec=1 cards= 5 hidden=0 h=900 active="(none)" price=- gauge=- ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
+FAIL news         sec=1 cards= 2 hidden=0 h=900 active="(none)" price=- gauge=- ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
 
---- phone 390x844 ---
-html class   : js-reveal
-reveal cards : 27  visible=27
-#priceChart  : 364x270 op=1  svg=true
-.bias-card    : 366x378 op=1
-.g-side      : 366x1447 op=1
-price/bias   : 2713.87 / 25%
-gauge score  : +20
-errors       : none
+===== phone 390x844 =====
+FAIL index        sec=8 cards=27 hidden=0 h=12739 active="Umumiy ko'rinish" price=2713.87 gauge=+20
+FAIL technical    sec=1 cards= 5 hidden=0 h=889 active="(none)" price=- gauge=0 ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
+FAIL fundamental  sec=1 cards= 1 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
+FAIL calendar     sec=1 cards= 1 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Cannot read properties of null (reading 'clientWidth')
+FAIL sessions     sec=1 cards= 1 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
+FAIL levels       sec=1 cards= 3 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
+FAIL playbook     sec=1 cards= 5 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
+FAIL news         sec=1 cards= 2 hidden=0 h=844 active="(none)" price=- gauge=- ERR: PAGEERROR: Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
 
+RESULT: 16 failing checks
