@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Darajalar — XAUUSD Terminal</title>
+  <meta name="description" content="XAUUSD professional tahlil terminali: texnik + fundamental tahlil, iqtisodiy kalendar, sessiyalar, darajalar va savdo playbook.">
+  <meta name="theme-color" content="#07080c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XAUUSD Terminal — Nexora">
+  <meta property="og:description" content="Oltin bo'yicha professional tahlil: texnik + fundamental, iqtisodiy kalendar, sessiyalar, darajalar va savdo playbook.">
+  <meta property="og:image" content="assets/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/terminal.css">
+  <link rel="stylesheet" href="assets/css/pro.css">
+</head>
+<body>
+<div class="term">
+
+  <!-- ============ ticker strip ============ -->
+  <div class="ticker" id="ticker"></div>
+
+  <!-- ============ nav ============ -->
+  <nav class="term-nav">
+    <a class="term-brand" href="index.html"><span>◆</span>XAU<span>TERMINAL</span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <span class="nav-links" id="navLinks">
+    <a href="index.html" data-t="t.nav.overview"></a>
+    <a href="technical.html" data-t="t.nav.technical"></a>
+    <a href="fundamental.html" data-t="t.nav.fundamental"></a>
+    <a href="calendar.html" data-t="t.nav.calendar"></a>
+    <a href="sessions.html" data-t="t.nav.sessions"></a>
+    <a href="levels.html" class="on" data-t="t.nav.levels"></a>
+    <a href="playbook.html" data-t="t.nav.playbook"></a>
+    <a href="news.html" data-t="t.nav.news"></a>
+    </span>
+    <div class="spacer"></div>
+    <div class="seg" id="langSwitch">
+      <button data-lang="uz">UZ</button><button data-lang="en">EN</button>
+    </div>
+    <a href="journal/index.html" class="btn btn-sm" data-t="t.nav.suite" style="margin-left:6px"></a>
+  </nav>
+
+  <div class="term-wrap">
+    <!-- ============ rail ============ -->
+
+    <!-- ============ main ============ -->
+    <main class="term-main">
+
+      <!-- ---------- OVERVIEW ---------- -->
+
+      <!-- ---------- TECHNICAL ---------- -->
+
+      <!-- ---------- FUNDAMENTAL ---------- -->
+
+      <!-- ---------- CALENDAR ---------- -->
+
+      <!-- ---------- SESSIONS ---------- -->
+
+      <!-- ---------- LEVELS ---------- -->
+      <section class="sect" id="levels">
+        <div class="sect-head">
+          <div>
+            <h2><span class="sect-num">06</span><span data-t="t.levelsTitle"></span></h2>
+            <p data-t="t.levelsSub"></p>
+          </div>
+          <span class="badge" id="priceBadge"></span>
+        </div>
+        <div class="g3">
+          <div class="card reveal">
+            <div class="card-head"><div><h3 data-t="t.levels.pivot"></h3><p id="pivotSub"></p></div></div>
+            <div id="pivotList"></div>
+          </div>
+          <div class="card reveal">
+            <div class="card-head"><div><h3 data-t="t.levels.session"></h3><p id="sesLvlSub"></p></div></div>
+            <div id="sesLvlList"></div>
+          </div>
+          <div class="card reveal">
+            <div class="card-head"><div><h3 data-t="t.levels.week"></h3><p id="weekSub"></p></div></div>
+            <div id="weekList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- PLAYBOOK ---------- -->
+
+      <!-- ---------- NEWS / THEMES ---------- -->
+      
+
+      <footer class="term-foot">
+        <span>© <span class="year"></span> Nexora · <span data-t="t.footer.note"></span></span>
+        <span class="links" style="display:flex;gap:14px">
+          <a href="journal/index.html" data-t="t.footer.suite"></a>
+          <a href="journal/trades.html">Trades</a>
+          <a href="journal/analytics.html">Analytics</a>
+          <a href="journal/pricing.html">Pricing</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/xau-data.js"></script>
+<script src="assets/js/xau-pro.js"></script>
+<script src="assets/js/pricechart.js"></script>
+<script src="assets/js/term-i18n.js"></script>
+<script src="assets/js/terminal.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/terminal-pro.js"></script>
+</body>
+</html>

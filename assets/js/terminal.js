@@ -9,7 +9,11 @@
   const t = (k, v) => window.NX.t(k, v);
   const lang = () => window.NX.termI18n.lang;
   const L = (obj) => (typeof obj === "string" ? obj : obj[lang()] || obj.uz || obj.en || "");
-  const $ = (id) => document.getElementById(id);
+  // Multi-page shell: each section lives on its own page, so a renderer may
+  // legitimately find its nodes absent. Return a detached node instead of null
+  // so one missing section can never abort renderAll().
+  const ORPHAN = { innerHTML: "", textContent: "", className: "", style: {}, setAttribute() {}, appendChild() {}, addEventListener() {} };
+  const $ = (id) => document.getElementById(id) || ORPHAN;
 
   const state = {
     tf: "H1",
