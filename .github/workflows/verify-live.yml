@@ -42,6 +42,17 @@ jobs:
             printf "%-30s " "$p" >> $OUT
             curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$GH/$p" >> $OUT
           done
+          echo "=== subresources: render ===" >> $OUT
+          RH="https://xauusd-terminal-aycq.onrender.com"
+          for p in assets/css/terminal.css assets/css/pro.css assets/css/styles.css assets/js/xau-pro.js assets/js/terminal-pro.js assets/js/xau-data.js assets/js/pricechart.js assets/js/data.js assets/favicon.svg xauusd-terminal.html; do
+            printf "%-30s " "$p" >> $OUT
+            curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$RH/$p" >> $OUT
+          done
+          echo "=== journal pages: render ===" >> $OUT
+          for p in index.html trades.html analytics.html journal.html pricing.html; do
+            printf "%-18s " "$p" >> $OUT
+            curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download}\n' "$RH/journal/$p" >> $OUT
+          done
           echo "=== journal pages: githack ===" >> $OUT
           for p in index.html trades.html analytics.html journal.html pricing.html; do
             printf "%-18s " "$p" >> $OUT

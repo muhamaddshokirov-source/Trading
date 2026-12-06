@@ -139,3 +139,4 @@ Bu demo: narxlar simulyatsiya qilingan, ma'lumotlar brauzerda saqlanadi. Savdo t
 Trading yuqori risk bilan bog'liq.
 
 <!-- pro analysis layer: gauge + multi-timeframe matrix (verified 2026-12-06) -->
+# trigger
