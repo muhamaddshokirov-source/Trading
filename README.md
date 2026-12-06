@@ -10,8 +10,12 @@ Sof HTML + CSS + JavaScript. Build yo'q, freymvork yo'q, **grafiklar ham o'zimiz
 
 | | Manzil | QR |
 |---|---|---|
-| Terminal | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html | `assets/qr-mobile.png` |
-| Bitta fayl (offline) | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/xauusd-terminal.html | `assets/qr-single.png` |
+| **Terminal (asosiy)** | **https://xauusd-terminal-aycq.onrender.com/** | `assets/qr-mobile.png` |
+| Bitta fayl (offline) | https://xauusd-terminal-aycq.onrender.com/xauusd-terminal.html | `assets/qr-single.png` |
+| Zaxira (githack) | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html | — |
+
+> Render servisi `xauusd-terminal-aycq` nomi bilan yaratilgan (asl `xauusd-terminal` band edi).
+> QR kodlar `python3 tools/make-qr.py` bilan qayta yaratiladi.
 
 > Arena preview havolasi (`*.arena.site`) **faqat Arena ichida** ochiladi — telefonda 404 beradi.
 > Telefon uchun yuqoridagi public manzillarni yoki QR kodni ishlating.

@@ -10,8 +10,12 @@ Sof HTML + CSS + JavaScript. Build yo'q, freymvork yo'q, **grafiklar ham o'zimiz
 
 | | Manzil | QR |
 |---|---|---|
-| Terminal | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html | `assets/qr-mobile.png` |
-| Bitta fayl (offline) | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/xauusd-terminal.html | `assets/qr-single.png` |
+| **Terminal (asosiy)** | **https://xauusd-terminal-aycq.onrender.com/** | `assets/qr-mobile.png` |
+| Bitta fayl (offline) | https://xauusd-terminal-aycq.onrender.com/xauusd-terminal.html | `assets/qr-single.png` |
+| Zaxira (githack) | https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html | — |
+
+> Render servisi `xauusd-terminal-aycq` nomi bilan yaratilgan (asl `xauusd-terminal` band edi).
+> QR kodlar `python3 tools/make-qr.py` bilan qayta yaratiladi.
 
 > Arena preview havolasi (`*.arena.site`) **faqat Arena ichida** ochiladi — telefonda 404 beradi.
 > Telefon uchun yuqoridagi public manzillarni yoki QR kodni ishlating.
@@ -44,7 +48,7 @@ Sayt to'liq statik: **build buyrug'i yo'q, runtime yo'q** — Render'ning Static
 2. Repo: `muhamaddshokirov-source/Trading`, branch: `arena/e6321f12-trading`
 3. **Build Command:** *(bo'sh qoldiring)*
 4. **Publish Directory:** `.`
-5. **Create Static Site** → 2–3 daqiqada URL tayyor: `https://xauusd-terminal.onrender.com`
+5. **Create Static Site** → 2–3 daqiqada URL tayyor: `https://xauusd-terminal-aycq.onrender.com`
 
 Keyingi har `git push` avtomatik deploy bo'ladi (`autoDeploy: true`).
 
@@ -137,3 +141,6 @@ Hodisalar ro'yxati `xau-data.js` → `EVENTS`, fundamental omillar → `DRIVERS`
 
 Bu demo: narxlar simulyatsiya qilingan, ma'lumotlar brauzerda saqlanadi. Savdo tavsiyasi emas.
 Trading yuqori risk bilan bog'liq.
+
+<!-- pro analysis layer: gauge + multi-timeframe matrix (verified 2026-12-06) -->
+# trigger
