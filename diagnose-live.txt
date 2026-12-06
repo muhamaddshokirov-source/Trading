@@ -1,7 +1,7 @@
-time=2026-12-06T13:57:51Z
+time=2026-12-06T14:01:48Z
 === DNS ===
-216.24.57.18    gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net xauusd-terminal.onrender.com gcp-us-west1-1.origin.onrender.com
 216.24.57.16    gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net xauusd-terminal.onrender.com gcp-us-west1-1.origin.onrender.com
+216.24.57.18    gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net xauusd-terminal.onrender.com gcp-us-west1-1.origin.onrender.com
 === roots ===
                              HTTP=200 SIZE=18286 TYPE=text/html; charset=utf-8
 /                            HTTP=200 SIZE=18286 TYPE=text/html; charset=utf-8
@@ -12,9 +12,9 @@ time=2026-12-06T13:57:51Z
 /journal/                    HTTP=200 SIZE=6180 TYPE=text/html; charset=utf-8
 /assets/favicon.svg          HTTP=200 SIZE=632 TYPE=image/svg+xml
 === must-revalidate retry (CDN uxlab qolgan bo'lishi mumkin) ===
-try 1: HTTP=200 TIME=0.074597s
-try 2: HTTP=200 TIME=0.080492s
-try 3: HTTP=200 TIME=0.084482s
+try 1: HTTP=200 TIME=0.176079s
+try 2: HTTP=200 TIME=0.160985s
+try 3: HTTP=200 TIME=0.067387s
 === render.yaml actually deployed ===
 HTTP=200
     staticPublishPath: public
