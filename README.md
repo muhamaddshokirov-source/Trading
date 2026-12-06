@@ -6,6 +6,31 @@ sessiya tahlili, kalit darajalar va savdo playbook — hammasi bitta sahifada, U
 Sof HTML + CSS + JavaScript. Build yo'q, freymvork yo'q, **grafiklar ham o'zimizning SVG dvigatel**
 (shamlar, EMA/Bollinger, MACD, RSI, tooltip, crosshair, resize).
 
+## 🗂 Sahifalar tuzilishi
+
+Har bir bo'lim alohida sahifa — bitta uzun sahifa o'rniga:
+
+| Sahifa | Nima bor |
+|---|---|
+| `index.html` | Umumiy: shamli grafik, bias, keyingi hodisalar |
+| `technical.html` | Konsensus gauge, TF matritsasi, indikator jadvallari |
+| `fundamental.html` | 6 drayver, korrelyatsiyalar |
+| `calendar.html` | Iqtisodiy kalendar |
+| `sessions.html` | Sessiya range'lari |
+| `levels.html` | Pivotlar + tuzilma darajalari |
+| `playbook.html` | Qoidalar, risk, stsenariylar, samaradorlik |
+| `news.html` | Mavzular + sentiment |
+
+Sahifalar `tools/shell.html` dan generatsiya qilinadi:
+
+```bash
+python3 tools/build-pages.py            # qayta yig'ish
+python3 tools/build-pages.py --sync-shell  # index.html dan shell'ni yangilash
+```
+
+> `index.html` ni to'g'ridan-to'g'ri tahrirlagach `--sync-shell` bilan shell'ni yangilang,
+> aks holda keyingi build eski shell'dan foydalanadi.
+
 ## 📱 Telefonda ochish (QR)
 
 | | Manzil | QR |
