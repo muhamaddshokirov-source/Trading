@@ -1,21 +1,21 @@
 ===== desktop 1440x900 =====
-FAIL index        sec=1 cards= 3 hidden=0 h=1046 active="Umumiy ko'rinish" price=2713.87 gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL technical    sec=1 cards= 5 hidden=0 h=1764 active="Texnik tahlil" price=- gauge=+20 ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL fundamental  sec=1 cards= 7 hidden=0 h=1009 active="Fundamental" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL calendar     sec=1 cards= 1 hidden=0 h=1361 active="Kalendar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
+OK   index        sec=1 cards= 3 hidden=0 h=1046 active="Umumiy ko'rinish" price=2713.87 gauge=-
+OK   technical    sec=1 cards= 5 hidden=0 h=1764 active="Texnik tahlil" price=- gauge=+20
+OK   fundamental  sec=1 cards= 7 hidden=0 h=1009 active="Fundamental" price=- gauge=-
+OK   calendar     sec=1 cards= 1 hidden=0 h=1361 active="Kalendar" price=- gauge=-
 OK   sessions     sec=1 cards= 1 hidden=0 h=900 active="Sessiyalar" price=- gauge=-
-FAIL levels       sec=1 cards= 3 hidden=0 h=900 active="Darajalar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL playbook     sec=1 cards= 5 hidden=0 h=1448 active="Playbook" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL news         sec=1 cards= 2 hidden=0 h=900 active="Yangiliklar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
+OK   levels       sec=1 cards= 3 hidden=0 h=900 active="Darajalar" price=- gauge=-
+OK   playbook     sec=1 cards= 5 hidden=0 h=1448 active="Playbook" price=- gauge=-
+OK   news         sec=1 cards= 2 hidden=0 h=900 active="Yangiliklar" price=- gauge=-
 
 ===== phone 390x844 =====
-FAIL index        sec=1 cards= 3 hidden=0 h=1782 active="Umumiy ko'rinish" price=2713.87 gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL technical    sec=1 cards= 5 hidden=0 h=3038 active="Texnik tahlil" price=- gauge=+20 ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL fundamental  sec=1 cards= 7 hidden=0 h=2125 active="Fundamental" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL calendar     sec=1 cards= 1 hidden=0 h=1990 active="Kalendar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
+OK   index        sec=1 cards= 3 hidden=0 h=1782 active="Umumiy ko'rinish" price=2713.87 gauge=-
+OK   technical    sec=1 cards= 5 hidden=0 h=3038 active="Texnik tahlil" price=- gauge=+20
+OK   fundamental  sec=1 cards= 7 hidden=0 h=2125 active="Fundamental" price=- gauge=-
+OK   calendar     sec=1 cards= 1 hidden=0 h=1990 active="Kalendar" price=- gauge=-
 OK   sessions     sec=1 cards= 1 hidden=0 h=869 active="Sessiyalar" price=- gauge=-
-FAIL levels       sec=1 cards= 3 hidden=0 h=1131 active="Darajalar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL playbook     sec=1 cards= 5 hidden=0 h=2253 active="Playbook" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
-FAIL news         sec=1 cards= 2 hidden=0 h=1172 active="Yangiliklar" price=- gauge=- ERR: Error: <svg> attribute viewBox: Expected number, "0 0 undefined 220". / Error: <svg> attribute width: Expected length, "undefined".
+OK   levels       sec=1 cards= 3 hidden=0 h=1131 active="Darajalar" price=- gauge=-
+OK   playbook     sec=1 cards= 5 hidden=0 h=2253 active="Playbook" price=- gauge=-
+OK   news         sec=1 cards= 2 hidden=0 h=1172 active="Yangiliklar" price=- gauge=-
 
-RESULT: 14 failing checks
+RESULT: all pages pass
