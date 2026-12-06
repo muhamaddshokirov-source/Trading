@@ -1,6 +1,6 @@
-time=2026-12-06T13:57:51Z
+time=2026-12-06T14:01:47Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.137282s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18244 TIME=0.058883s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -22,7 +22,7 @@ OK   tfMatrix
 OK   perfGrid
 OK   viewport-fit=cover
 === https://xauusd-terminal-aycq.onrender.com ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.164982s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.234135s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -49,11 +49,11 @@ assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=26643
 assets/js/xau-pro.js           HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=11528
-assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=31027
+assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=29100
 assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=21922
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=12778
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=246254
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=231069
 === subresources: render ===
 assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
