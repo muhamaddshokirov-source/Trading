@@ -33,8 +33,8 @@
   /* ======================= candles ======================= */
   function priceChart(host, cfg) {
     const render = () => {
-      const W = host.clientWidth || 900;
-      const H = host.clientHeight || 460;
+      const W = Math.max(1, Math.round(host.clientWidth || 0)) || 900;
+      const H = Math.max(1, Math.round(host.clientHeight || 0)) || 460;
       const narrow = W < 560;
       const pad = { t: 12, r: narrow ? 52 : 74, b: 22, l: 8 };
       const fs = narrow ? 8.5 : 10;

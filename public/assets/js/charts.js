@@ -76,13 +76,24 @@
   function clear(host) { while (host.firstChild) host.removeChild(host.firstChild); }
   function mount(host, svg, height) {
     clear(host);
+    const w = Math.max(1, Math.round(host.clientWidth || 0));
     svg.setAttribute("class", "chart");
-    svg.setAttribute("viewBox", "0 0 " + host.clientWidth + " " + height);
+    svg.setAttribute("viewBox", `0 0 ${w} ${height}`);
     svg.setAttribute("height", height);
-    svg.setAttribute("width", host.clientWidth);
+    svg.setAttribute("width", w);
     host.appendChild(svg);
   }
   function reflow(host, render) {
+    if (!host || !host.clientWidth) {
+      // still register the observer so we paint as soon as it gets laid out
+      if (host && !host._ro && typeof ResizeObserver !== "undefined") {
+        host._ro = new ResizeObserver(() => {
+          if (host.clientWidth) { host._ro.disconnect(); host._ro = null; render(); }
+        });
+        host._ro.observe(host);
+      }
+      return;
+    }
     render();
     if (host._ro) host._ro.disconnect();
     let raf;
