@@ -1,0 +1,116 @@
+name: Browser test
+
+# Haqiqiy Chromium'da jonli saytni ochadi, skrinshot oladi va natijani
+# repo'ga qaytaradi. Sandbox'da brauzer yo'q — shuning uchun bu yerda.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/e6321f12-trading"]
+    paths-ignore:
+      - "browser-report.txt"
+      - "verify-live.txt"
+      - "diagnose-live.txt"
+      - "deploy-status.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright + Chromium
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i -D playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install chromium --with-deps >/dev/null 2>&1
+
+      - name: Open the live site and audit it
+        run: |
+          cat > /tmp/audit.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import fs from 'fs';
+
+          const URL = 'https://xauusd-terminal-aycq.onrender.com/';
+          const out = [];
+          const browser = await chromium.launch();
+
+          for (const vp of [
+            { name: 'desktop', width: 1440, height: 900 },
+            { name: 'phone', width: 390, height: 844 }
+          ]) {
+            const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+            const errors = [];
+            page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+            page.on('pageerror', e => errors.push('PAGEERROR: ' + e.message));
+            page.on('requestfailed', r => errors.push('REQFAIL: ' + r.url()));
+
+            await page.goto(URL, { waitUntil: 'networkidle', timeout: 90000 });
+            await page.waitForTimeout(3500);
+
+            const data = await page.evaluate(() => {
+              const cards = [...document.querySelectorAll('.reveal')];
+              const shown = cards.filter(c => getComputedStyle(c).opacity !== '0');
+              const q = id => { const e = document.getElementById(id); return e ? e.textContent.trim().slice(0, 28) : '(none)'; };
+              const rect = sel => { const e = document.querySelector(sel); if (!e) return 'missing'; const r = e.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; };
+              return {
+                htmlClass: document.documentElement.className || '(none)',
+                cards: cards.length,
+                visibleCards: shown.length,
+                invisible: cards.filter(c => getComputedStyle(c).opacity === '0').map(c => c.className.split(' ').slice(0, 2).join('.')).slice(0, 5),
+                price: q('cpPrice'),
+                bias: q('biasScore'),
+                sumScore: q('sumScore'),
+                chartBox: rect('#priceChart'),
+                chartSvg: !!document.querySelector('#priceChart svg'),
+                biasBox: rect('.bias-card'),
+                gsideBox: rect('.g-side'),
+                errors
+              };
+            });
+
+            out.push(`--- ${vp.name} ${vp.width}x${vp.height} ---`);
+            out.push(`html class      : ${data.htmlClass}`);
+            out.push(`reveal cards    : ${data.cards} (visible ${data.visibleCards})`);
+            if (data.invisible.length) out.push(`INVISIBLE       : ${data.invisible.join(', ')}`);
+            out.push(`chart box       : ${data.chartBox}  svg=${data.chartSvg}`);
+            out.push(`bias card box   : ${data.biasBox}`);
+            out.push(`g-side box      : ${data.gsideBox}`);
+            out.push(`price / bias    : ${data.price} / ${data.bias}`);
+            out.push(`pro gauge score : ${data.sumScore}`);
+            out.push(`console errors  : ${errors.length ? errors.slice(0, 5).join(' | ') : 'none'}`);
+            out.push('');
+
+            await page.screenshot({ path: `/tmp/shot-${vp.name}.png`, fullPage: false });
+            await page.screenshot({ path: `/tmp/full-${vp.name}.png`, fullPage: true });
+            await page.close();
+          }
+
+          await browser.close();
+          fs.writeFileSync('browser-report.txt', out.join('\n'));
+          console.log(out.join('\n'));
+          JS
+          node /tmp/audit.mjs || echo "audit failed"
+
+      - name: Commit report + screenshots
+        if: always()
+        run: |
+          mkdir -p screenshots
+          cp /tmp/shot-desktop.png screenshots/live-desktop.png 2>/dev/null || true
+          cp /tmp/shot-phone.png screenshots/live-phone.png 2>/dev/null || true
+          cp /tmp/full-desktop.png screenshots/full-desktop.png 2>/dev/null || true
+          [ -f browser-report.txt ] || echo "no report" > browser-report.txt
+          git config user.name "browser-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f browser-report.txt screenshots || true
+          git commit -m "chore: browser audit [skip ci]" || echo "no changes"
+          git fetch origin arena/e6321f12-trading
+          git rebase origin/arena/e6321f12-trading || true
+          git push origin HEAD:arena/e6321f12-trading || echo "push failed"
