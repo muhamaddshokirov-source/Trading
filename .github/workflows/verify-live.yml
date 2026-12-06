@@ -32,13 +32,13 @@ jobs:
             curl -sSL -m 60 -o /tmp/body.html -D /tmp/hdr.txt -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download} TIME=%{time_total}s\n' "$BASE" >> $OUT 2>&1
             head -c 200 /tmp/body.html >> $OUT; echo >> $OUT
             echo "--- checks ---" >> $OUT
-            for k in "XAUUSD Terminal" "assets/css/terminal.css" "assets/js/xau-data.js" "priceChart" "navBurger" "viewport-fit=cover"; do
+            for k in "XAUUSD Terminal" "assets/css/terminal.css" "assets/css/pro.css" "assets/js/xau-data.js" "assets/js/xau-pro.js" "assets/js/terminal-pro.js" "priceChart" "navBurger" "sumGauge" "tfMatrix" "perfGrid" "viewport-fit=cover"; do
               if grep -q "$k" /tmp/body.html; then echo "OK   $k" >> $OUT; else echo "MISS $k" >> $OUT; fi
             done
           done
           echo "=== subresources ===" >> $OUT
           echo "=== stages: githack ===" >> $OUT
-          for p in assets/css/terminal.css assets/js/xau-data.js assets/js/terminal.js assets/js/pricechart.js xauusd-terminal.html; do
+          for p in assets/css/terminal.css assets/css/pro.css assets/js/xau-data.js assets/js/xau-pro.js assets/js/terminal.js assets/js/terminal-pro.js assets/js/pricechart.js assets/js/data.js xauusd-terminal.html; do
             printf "%-30s " "$p" >> $OUT
             curl -sSL -m 45 -o /dev/null -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$GH/$p" >> $OUT
           done

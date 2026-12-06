@@ -137,3 +137,5 @@ Hodisalar ro'yxati `xau-data.js` → `EVENTS`, fundamental omillar → `DRIVERS`
 
 Bu demo: narxlar simulyatsiya qilingan, ma'lumotlar brauzerda saqlanadi. Savdo tavsiyasi emas.
 Trading yuqori risk bilan bog'liq.
+
+<!-- pro analysis layer: gauge + multi-timeframe matrix (verified 2026-12-06) -->
