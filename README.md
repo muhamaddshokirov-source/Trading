@@ -85,15 +85,33 @@ analytics, journal, pricing) — terminaldan havolalar bor.
 └── assets/
     ├── css/
     │   ├── styles.css          # umumiy dizayn tokenlari
-    │   └── terminal.css        # terminal layout/komponentlar
+    │   ├── terminal.css        # terminal layout/komponentlar
+    │   └── pro.css             # analitik konsol: gauge, matritsa, jadvallar, perf bloklari
     └── js/
         ├── xau-data.js         # narx dvigateli: 400 kunlik D1 + intraday, indikatorlar, pivotlar, eventlar, driverlar
+        ├── xau-pro.js          # reyting dvigateli: oscillatorlar, MA, Ichimoku, 5 pivot usuli
         ├── pricechart.js       # shamli grafik + MACD/RSI panellari + gauge
         ├── term-i18n.js        # terminal UZ/EN lug'ati
         ├── terminal.js         # terminal sahifasi logikasi
+        ├── terminal-pro.js     # konsol renderi: gauge, TF matritsasi, jadvallar, risk, perf
         ├── i18n.js  data.js  charts.js  shell.js   # journal to'plami
         └── dashboard.js trades.js analytics.js journal.js pricing.js
 ```
+
+## Analitik konsol (professional naqshlar)
+
+Texnik bo'lim Investing.com / TradingView / Myfxbook tuzilishiga moslashtirilgan:
+
+| Blok | Namuna | Nima qiladi |
+|---|---|---|
+| Texnik konsensus | Investing.com summary gauge | 20 indikator (12 oscillator + 8 MA) yig'indisi → Strong Sell … Strong Buy, sof ball −100…+100 |
+| Ko'p taymfreymli matritsa | TradingView technicals | M5/M15/M30/H1/H4/D1 bo'yicha xarid/sotish soni, bosim bari, moslik foizi |
+| Oscillatorlar jadvali | Investing.com | RSI, STOCH, STOCHRSI, MACD, ADX, Williams %R, CCI, ATR, UO, ROC, Bull/Bear, BB %B — qiymat + signal |
+| O'rtachalar jadvali | Investing.com | MA5…MA200 Simple va Exponential, Ichimoku, VWMA |
+| Pivotlar | 5 usul | Classic, Fibonacci, Camarilla, Woodie, DeMark + eng yaqin daraja |
+| Risk xaritasi | ATR sizing | stop masofasi, risk/trade, tavsiya lot, volatillik rejimi |
+| Dalillar zanjiri | — | bias nega shunday: trend, pivot, momentum, RSI, volatillik |
+| Samaradorlik auditi | Myfxbook diapazonlari | PF, max DD, Sharpe (R), kutilma, recovery factor, Kelly, baho (A–D) |
 
 ## Ma'lumot modeli
 

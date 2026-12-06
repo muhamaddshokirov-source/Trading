@@ -1,0 +1,350 @@
+/* ============================================================
+   XAUUSD Terminal — Pro analysis layer
+   Reference patterns: Investing.com technical summary, TradingView
+   multi-timeframe console, Myfxbook metric bands.
+   Loaded AFTER terminal.css so it can extend the tokens.
+   ============================================================ */
+
+/* ---------- analysis console: gauge + matrix ---------- */
+.console {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.gauge-card { display: flex; flex-direction: column; }
+
+.gauge-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 0;
+}
+.gauge-wrap svg { display: block; width: 100%; max-width: 300px; height: auto; overflow: visible; }
+
+.gauge-readout {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.gauge-readout .gv {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.gauge-readout .gl {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+/* verdict pill — Investing.com 5-step scale */
+.vpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.vpill.sb { color: #6bffc9; background: rgba(20, 240, 164, 0.16); border-color: rgba(20, 240, 164, 0.42); }
+.vpill.b  { color: #14f0a4; background: rgba(20, 240, 164, 0.10); border-color: rgba(20, 240, 164, 0.28); }
+.vpill.n  { color: #a9b2c4; background: rgba(255, 255, 255, 0.055); border-color: var(--stroke); }
+.vpill.s  { color: #ff8b9f; background: rgba(255, 84, 112, 0.10); border-color: rgba(255, 84, 112, 0.28); }
+.vpill.ss { color: #ff5d78; background: rgba(255, 84, 112, 0.16); border-color: rgba(255, 84, 112, 0.42); }
+
+/* buy / sell / neutral action chips for table cells */
+.act {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.act.buy { color: #14f0a4; background: rgba(20, 240, 164, 0.10); }
+.act.sell { color: #ff5470; background: rgba(255, 84, 112, 0.10); }
+.act.neutral { color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+
+/* counts strip under the gauge */
+.sum-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 14px;
+  background: var(--stroke);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.sum-counts div {
+  background: var(--bg-2);
+  padding: 9px 10px;
+  text-align: center;
+}
+.sum-counts .k {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+.sum-counts .n { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* bias meter inside the gauge card */
+.sum-meter { margin-top: 12px; }
+.sum-meter .track {
+  position: relative;
+  height: 7px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(255, 84, 112, 0.55), rgba(255, 255, 255, 0.12) 50%, rgba(20, 240, 164, 0.55));
+}
+.sum-meter .track i {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  transform: translateX(-50%);
+}
+.sum-meter .ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 6px;
+}
+
+.sum-brief {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--stroke);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.sum-brief b { color: var(--text); font-weight: 600; }
+
+/* ---------- multi-timeframe matrix ---------- */
+.matrix { display: grid; gap: 1px; background: var(--stroke); border: 1px solid var(--stroke); border-radius: var(--radius-sm); overflow: hidden; }
+.matrix-row {
+  display: grid;
+  grid-template-columns: 46px 96px 96px minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--bg-2);
+  font-size: 11.5px;
+  transition: background 0.16s;
+}
+.matrix-row.head {
+  background: rgba(255, 255, 255, 0.028);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 7px 11px;
+}
+.matrix-row:not(.head):hover { background: rgba(255, 255, 255, 0.038); }
+.matrix-row .tfname { font-weight: 650; font-size: 11px; letter-spacing: 0.04em; }
+.matrix-row .px { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.matrix-row .score { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.matrix-row .biasbar { display: flex; height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, 0.07); }
+.matrix-row .biasbar i { display: block; height: 100%; }
+.matrix-row .biasbar i.b { background: linear-gradient(90deg, rgba(20, 240, 164, 0.5), #14f0a4); }
+.matrix-row .biasbar i.s { background: linear-gradient(90deg, #ff5470, rgba(255, 84, 112, 0.5)); }
+.matrix-row .biasbar i.n { background: rgba(255, 255, 255, 0.16); }
+
+/* consensus footer of the matrix */
+.matrix-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.028);
+  font-size: 11.5px;
+}
+.matrix-foot .k { color: var(--dim); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- tabbed indicator console ---------- */
+.tabcard { padding: 0; overflow: hidden; }
+.tabhead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.022);
+  flex-wrap: wrap;
+}
+.ptab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+  white-space: nowrap;
+}
+.ptab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.ptab.on { color: #061018; background: var(--green); font-weight: 650; }
+.tabhead .spacer { flex: 1; }
+.tabhead .seg { display: flex; gap: 2px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 2px; }
+.tabhead .seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tabhead .seg button.on { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+
+.pro-body { padding: 4px 0 0; }
+
+/* table primitives shared by osc / ma / pivot views */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl thead th {
+  text-align: left;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 550;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.018);
+  position: sticky;
+  top: 0;
+}
+.tbl tbody td { padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl tbody tr:hover { background: rgba(255, 255, 255, 0.032); }
+.tbl .num { font-variant-numeric: tabular-nums; }
+.tbl .r { text-align: right; }
+.tbl .c { text-align: center; }
+.tbl .iname { font-weight: 550; }
+.tbl .note { color: var(--dim); font-size: 10.5px; }
+.tbl tfoot td {
+  padding: 9px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.ma-scroll { max-height: 420px; overflow-y: auto; scrollbar-width: thin; }
+.osc-scroll { max-height: 430px; overflow-y: auto; scrollbar-width: thin; }
+
+/* ---------- pivot modes ---------- */
+.piv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 12px; }
+.piv-card { border: 1px solid var(--stroke); border-radius: var(--radius-sm); background: var(--bg-2); padding: 11px 12px; }
+.piv-card h4 { margin: 0 0 8px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-weight: 550; }
+.piv-card .row { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; padding: 2.5px 0; font-variant-numeric: tabular-nums; }
+.piv-card .row span:first-child { color: var(--muted); }
+.piv-card .row.r3 span:last-child, .piv-card .row.r2 span:last-child { color: #ff8b9f; }
+.piv-card .row.s3 span:last-child, .piv-card .row.s2 span:last-child { color: #6bffc9; }
+.piv-card .row.pp { border-top: 1px solid var(--stroke); margin-top: 5px; padding-top: 6px; }
+.piv-card .row.pp span:last-child { color: var(--amber); font-weight: 650; }
+
+/* ---------- risk / trade map ---------- */
+.map-card { display: flex; flex-direction: column; gap: 0; }
+.risk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.risk-cell { border: 1px solid var(--stroke); border-radius: var(--radius-sm); padding: 10px 11px; background: rgba(255, 255, 255, 0.022); }
+.risk-cell .k { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.risk-cell .v { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 3px; }
+.risk-cell .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .console { grid-template-columns: 1fr; }
+  .gauge-wrap svg { max-width: 260px; }
+}
+@media (max-width: 820px) {
+  .matrix-row { grid-template-columns: 40px 78px 1fr 54px; gap: 8px; padding: 8px 9px; }
+  .matrix-row .pxcol { display: none; }
+  .matrix-row.head .pxcol { display: none; }
+  .tabhead { padding: 7px 8px; gap: 2px; }
+  .ptab { padding: 6px 9px; font-size: 11px; }
+  .tbl thead th, .tbl tbody td { padding: 7px 9px; }
+  .tbl .note { display: none; }
+  .piv-grid { grid-template-columns: 1fr; padding: 10px; }
+  .risk-grid { grid-template-columns: 1fr; }
+  .gauge-readout .gv { font-size: 22px; }
+  .sum-counts div { padding: 8px 6px; }
+  .sum-counts .n { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .matrix-row { grid-template-columns: 34px 70px 1fr 46px; font-size: 11px; }
+  .tbl { font-size: 11.5px; }
+  .tbl .iname { font-size: 11px; }
+}
+
+/* ---------- performance audit (Myfxbook metric bands) ---------- */
+.perf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--stroke);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.perf-cell { background: var(--bg-2); padding: 11px 12px; }
+.perf-cell .k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.perf-cell .v { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 5px; line-height: 1.1; }
+.perf-cell .m { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.perf-cell .dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
+.perf-cell.good .dot { background: var(--green); box-shadow: 0 0 8px rgba(20,240,164,.7); }
+.perf-cell.warn .dot { background: var(--amber); box-shadow: 0 0 8px rgba(255,181,69,.7); }
+.perf-cell.bad  .dot { background: var(--red); box-shadow: 0 0 8px rgba(255,84,112,.7); }
+.perf-note { padding: 11px 12px 2px; font-size: 10.5px; line-height: 1.6; }
+@media (max-width: 820px) {
+  .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perf-cell .v { font-size: 15px; }
+}

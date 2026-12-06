@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/terminal.css">
+  <link rel="stylesheet" href="assets/css/pro.css">
 </head>
 <body>
 <div class="term">
@@ -144,15 +145,81 @@
             <p data-t="t.techSub"></p>
           </div>
         </div>
-        <div class="g3" id="tfCards"></div>
+        <!-- 2.1 consensus gauge + multi-timeframe matrix (Investing.com / TradingView pattern) -->
+        <div class="console">
+          <div class="card reveal gauge-card">
+            <div class="card-head">
+              <div>
+                <h3 data-t="t.pro.summary"></h3>
+                <p data-t="t.pro.summarySub"></p>
+              </div>
+              <span class="vpill n" id="sumPill">—</span>
+            </div>
+            <div class="gauge-wrap">
+              <svg id="sumGauge" viewBox="0 0 240 150" aria-hidden="true"></svg>
+              <div class="gauge-readout">
+                <div class="gv" id="sumScore">0</div>
+                <div class="gl" data-t="t.pro.netScore"></div>
+              </div>
+            </div>
+            <div class="sum-counts">
+              <div><span class="k" data-t="t.pro.buy"></span><span class="n pos" id="sumBuy">0</span></div>
+              <div><span class="k" data-t="t.pro.neutral"></span><span class="n" id="sumNeutral" style="color:var(--muted)">0</span></div>
+              <div><span class="k" data-t="t.pro.sell"></span><span class="n neg" id="sumSell">0</span></div>
+            </div>
+            <div class="sum-meter">
+              <div class="track"><i id="sumMeter" style="left:50%"></i></div>
+              <div class="ends"><span data-t="t.pro.strongSell"></span><span data-t="t.pro.strongBuy"></span></div>
+            </div>
+            <div class="sum-brief" id="sumBrief"></div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-head">
+              <div>
+                <h3 data-t="t.pro.matrix"></h3>
+                <p data-t="t.pro.matrixSub"></p>
+              </div>
+            </div>
+            <div class="matrix" id="tfMatrix"></div>
+            <div class="matrix-foot">
+              <span class="k" data-t="t.pro.consensus"></span>
+              <span id="matrixConsensus" style="font-weight:600"></span>
+            </div>
+            <div class="matrix-foot" style="margin-top:8px;background:transparent">
+              <span class="k" data-t="t.pro.alignment"></span>
+              <span id="matrixAlign" style="font-weight:600"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 tabbed indicator console: oscillators / moving averages / pivots -->
+        <div class="card reveal tabcard" style="margin-top:14px">
+          <div class="tabhead">
+            <button class="ptab on" data-ptab="osc" data-t="t.pro.tabOsc"></button>
+            <button class="ptab" data-ptab="ma" data-t="t.pro.tabMa"></button>
+            <button class="ptab" data-ptab="piv" data-t="t.pro.tabPiv"></button>
+            <span class="spacer"></span>
+            <span class="seg" id="proTfGroup">
+              <button data-ptf="M5">M5</button>
+              <button data-ptf="M15">M15</button>
+              <button data-ptf="H1">H1</button>
+              <button data-ptf="H4">H4</button>
+              <button data-ptf="D1" class="on">D1</button>
+            </span>
+          </div>
+          <div class="pro-body" id="proBody"></div>
+        </div>
+
         <div class="g2" style="margin-top:14px">
           <div class="card reveal">
-            <div class="card-head"><div><h3 id="indTitle">Indikatorlar</h3><p id="indSub"></p></div></div>
-            <div id="indTable"></div>
+            <div class="card-head"><div><h3 data-t="t.pro.riskMap"></h3><p data-t="t.pro.riskMapSub"></p></div></div>
+            <div class="risk-grid" id="riskGrid"></div>
+            <div class="lvl-grid" id="structLevels" style="margin-top:12px"></div>
           </div>
           <div class="card reveal">
-            <div class="card-head"><div><h3 id="structTitle" data-t="t.levelsTitle"></h3><p data-t="t.levelsSub"></p></div></div>
-            <div class="lvl-grid" id="structLevels"></div>
+            <div class="card-head"><div><h3 data-t="t.pro.evidence"></h3><p data-t="t.pro.evidenceSub"></p></div></div>
+            <div id="evidenceList"></div>
           </div>
         </div>
       </section>
@@ -252,6 +319,19 @@
           <div class="card-head"><div><h3 data-t="t.play.scen"></h3><p id="scenSub"></p></div></div>
           <div style="overflow-x:auto"><table class="matrix" id="scenTable"></table></div>
         </div>
+        <!-- Myfxbook-style performance audit of the demo book -->
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head">
+            <div>
+              <h3 data-t="t.perf.title"></h3>
+              <p data-t="t.perf.sub"></p>
+            </div>
+            <span class="vpill n" id="perfGrade">—</span>
+          </div>
+          <div class="perf-grid" id="perfGrid"></div>
+          <div class="perf-note dim" id="perfNote"></div>
+        </div>
+
         <div class="card reveal" style="margin-top:14px">
           <div class="card-head"><div><h3 data-t="t.play.checklist"></h3></div></div>
           <div id="checklist"></div>
@@ -288,8 +368,10 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/xau-data.js"></script>
+<script src="assets/js/xau-pro.js"></script>
 <script src="assets/js/pricechart.js"></script>
 <script src="assets/js/term-i18n.js"></script>
 <script src="assets/js/terminal.js"></script>
+<script src="assets/js/terminal-pro.js"></script>
 </body>
 </html>

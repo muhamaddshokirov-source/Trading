@@ -304,68 +304,6 @@
   }
 
   /* ====================== technical cards ====================== */
-  function tfSignal(tfKey) {
-    const fr = X.frame(tfKey);
-    const price = fr.bars[fr.bars.length - 1].c;
-    const e20 = X.last(fr.ema20), e50 = X.last(fr.ema50), e200 = X.last(fr.ema200);
-    const rsiV = X.last(fr.rsi), hist = X.last(fr.hist), adxV = X.last(fr.adx.adx);
-    let score = 0;
-    score += price > e20 ? 1 : -1;
-    score += e20 > e50 ? 1 : -1;
-    if (e200 != null) score += e50 > e200 ? 1 : -1;
-    score += rsiV > 50 ? 1 : -1;
-    score += hist > 0 ? 1 : -1;
-    const verdict = score >= 2 ? "bullish" : score <= -2 ? "bearish" : "neutral";
-    return { tfKey, price, e20, e50, e200, rsiV, hist, adxV, score, verdict };
-  }
-
-  function renderTechCards() {
-    const tfs = ["D1", "H4", "H1", "M30", "M15", "M5"];
-    $("tfCards").innerHTML = tfs.map((k) => {
-      const s = tfSignal(k);
-      return `<div class="card reveal in" style="padding:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <b style="font-size:12.5px">${k}</b>
-          <span class="badge ${s.verdict === "bullish" ? "green" : s.verdict === "bearish" ? "red" : "amber"}" style="font-size:9.5px">${t("t.bias." + s.verdict)}</span>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:11px">
-          <span class="dim">EMA20</span><b class="num">${money(s.e20)}</b>
-          <span class="dim">EMA50</span><b class="num">${money(s.e50)}</b>
-          <span class="dim">EMA200</span><b class="num">${money(s.e200)}</b>
-          <span class="dim">RSI14</span><b class="num ${s.rsiV > 70 ? "neg" : s.rsiV < 30 ? "pos" : ""}">${money(s.rsiV, 1)}</b>
-          <span class="dim">MACD hist</span><b class="num ${cls(s.hist)}">${signed(s.hist, 2)}</b>
-          <span class="dim">ADX</span><b class="num">${money(s.adxV, 1)}</b>
-        </div>
-      </div>`;
-    }).join("");
-  }
-
-  function renderIndicators() {
-    const fr = X.frame(state.tf);
-    const s = X.snapshot();
-    const rsiV = X.last(fr.rsi), adxV = X.last(fr.adx.adx), atrV = X.last(fr.atr);
-    const stochK = X.last(fr.stoch.k);
-    const bbU = X.last(fr.bb.upper), bbL = X.last(fr.bb.lower), bbM = X.last(fr.bb.mid);
-    const price = fr.bars[fr.bars.length - 1].c;
-    const rows = [
-      ["RSI(14)", money(rsiV, 1), rsiV > 70 ? (lang() === "uz" ? "Overbought — ehtiyot" : "Overbought — caution") : rsiV < 30 ? (lang() === "uz" ? "Oversold — imkoniyat" : "Oversold — opportunity") : (lang() === "uz" ? "Neytral zona" : "Neutral zone"), rsiV > 70 ? "neg" : rsiV < 30 ? "pos" : ""],
-      ["ADX(14)", money(adxV, 1), adxV > 25 ? (lang() === "uz" ? "Kuchli trend" : "Strong trend") : (lang() === "uz" ? "Trend zaif / range" : "Weak trend / range"), adxV > 25 ? "pos" : "muted"],
-      ["ATR(14)", money(atrV, 2), `${((atrV / price) * 100).toFixed(2)}% ${lang() === "uz" ? "kunlik harakat" : "of price"}`, ""],
-      ["Stochastic", money(stochK, 1), stochK > 80 ? (lang() === "uz" ? "Yuqori zona" : "Upper zone") : stochK < 20 ? (lang() === "uz" ? "Pastki zona" : "Lower zone") : "—", ""],
-      ["Bollinger", `${money(bbL, 0)} – ${money(bbU, 0)}`, price > bbU ? (lang() === "uz" ? "Tashqarida — kengayish" : "Outside upper band") : price < bbL ? (lang() === "uz" ? "Pastda — kengayish" : "Outside lower band") : (lang() === "uz" ? "Kanal ichida" : "Inside channel"), price > bbU ? "neg" : price < bbL ? "pos" : ""],
-      ["EMA tartibi", `${fr.ema20 && fr.ema50 && X.last(fr.ema20) > X.last(fr.ema50) ? "20>50" : "20<50"}`, X.last(fr.ema50) > X.last(fr.ema200) ? (lang() === "uz" ? "50>200 — bullish tuzilma" : "50>200 — bullish structure") : (lang() === "uz" ? "50<200 — bearish tuzilma" : "50<200 — bearish structure"), X.last(fr.ema50) > X.last(fr.ema200) ? "pos" : "neg"],
-      ["Pivot holati", money(s.pivot.pp), price > s.pivot.pp ? (lang() === "uz" ? "PP dan yuqorida — kun bullish" : "Above PP — bullish day") : (lang() === "uz" ? "PP dan pastda — kun bearish" : "Below PP — bearish day"), price > s.pivot.pp ? "pos" : "neg"]
-    ];
-    $("indTitle").textContent = (lang() === "uz" ? "Indikatorlar · " : "Indicators · ") + state.tf;
-    $("indSub").textContent = lang() === "uz" ? "Joriy taymfreym bo'yicha hisoblangan qiymatlar" : "Values computed on the selected timeframe";
-    $("indTable").innerHTML = rows.map(([k, v, note, c]) => `
-      <div class="stat-row" style="padding:8px 0">
-        <span style="min-width:104px">${k}</span>
-        <b class="num ${c}" style="min-width:84px;text-align:right">${v}</b>
-        <span class="dim" style="flex:1;text-align:right;font-size:10.5px">${note}</span>
-      </div>`).join("");
-  }
-
   function renderStructureLevels() {
     const s = X.snapshot();
     const price = s.price;
@@ -595,8 +533,6 @@
     renderChart();
     renderBias();
     renderNextEvents();
-    renderTechCards();
-    renderIndicators();
     renderStructureLevels();
     renderDrivers();
     renderCalendar();
@@ -604,6 +540,7 @@
     renderLevels();
     renderPlaybook();
     renderNews();
+    if (window.NX.proUI) window.NX.proUI.renderAll();
     window.NX.termI18n.apply();
     document.querySelectorAll("#langSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang()));
   }
@@ -626,6 +563,7 @@
     renderAll();
     initSpy();
     initMobileNav();
+    if (window.NX.proUI) window.NX.proUI.init();
 
     document.querySelectorAll("#langSwitch button").forEach((b) => {
       b.addEventListener("click", () => { window.NX.termI18n.set(b.dataset.lang); renderAll(); });
@@ -637,7 +575,7 @@
         b.classList.add("on");
         state.tf = b.dataset.tf;
         renderChart();
-        renderIndicators();
+        if (window.NX.proUI) window.NX.proUI.renderAll();
       });
     });
 
