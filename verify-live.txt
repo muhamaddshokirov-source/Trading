@@ -1,12 +1,13 @@
-time=2026-12-06T14:05:01Z
+time=2026-12-06T14:08:06Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6705 TIME=0.201150s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.085393s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Terminal — XAUUSD Terminal</title
+  <title>XAUUSD Terminal — Nexora</title>
+
 --- checks ---
 OK   XAUUSD Terminal
 OK   assets/css/terminal.css
@@ -16,12 +17,12 @@ OK   assets/js/xau-pro.js
 OK   assets/js/terminal-pro.js
 OK   priceChart
 OK   navBurger
-MISS sumGauge
-MISS tfMatrix
-MISS perfGrid
+OK   sumGauge
+OK   tfMatrix
+OK   perfGrid
 OK   viewport-fit=cover
 === https://xauusd-terminal-aycq.onrender.com ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6705 TIME=0.298645s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6906 TIME=0.249031s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -47,17 +48,17 @@ assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=26643
 assets/js/xau-pro.js           HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=11528
-assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=31390
+assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=29100
 assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=21922
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=12778
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=235006
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=243891
 === subresources: render ===
 assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
 assets/css/styles.css          HTTP=200 TYPE=text/css; charset=utf-8 SIZE=28836
 assets/js/xau-pro.js           HTTP=200 TYPE=application/javascript SIZE=11528
-assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript SIZE=21922
+assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript SIZE=22683
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript SIZE=26643
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript SIZE=12778
