@@ -1,4 +1,4 @@
-time=2026-12-06T13:08:31Z
+time=2026-12-06T13:17:03Z
 === DNS ===
 216.24.57.18    gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net xauusd-terminal.onrender.com gcp-us-west1-1.origin.onrender.com
 216.24.57.16    gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net xauusd-terminal.onrender.com gcp-us-west1-1.origin.onrender.com
@@ -12,8 +12,8 @@ time=2026-12-06T13:08:31Z
 /journal/                    HTTP=404 SIZE=10 TYPE=text/plain; charset=utf-8
 /assets/favicon.svg          HTTP=404 SIZE=10 TYPE=text/plain; charset=utf-8
 === must-revalidate retry (CDN uxlab qolgan bo'lishi mumkin) ===
-try 1: HTTP=404 TIME=0.101500s
-try 2: HTTP=404 TIME=0.089744s
-try 3: HTTP=404 TIME=0.091883s
+try 1: HTTP=404 TIME=0.208385s
+try 2: HTTP=404 TIME=0.226267s
+try 3: HTTP=404 TIME=0.208037s
 === render.yaml actually deployed ===
 HTTP=404
