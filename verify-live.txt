@@ -1,13 +1,12 @@
-time=2026-12-06T14:01:47Z
+time=2026-12-06T14:05:01Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18244 TIME=0.058883s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6705 TIME=0.201150s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>XAUUSD Terminal — Nexora</title>
-
+  <title>Terminal — XAUUSD Terminal</title
 --- checks ---
 OK   XAUUSD Terminal
 OK   assets/css/terminal.css
@@ -17,19 +16,18 @@ OK   assets/js/xau-pro.js
 OK   assets/js/terminal-pro.js
 OK   priceChart
 OK   navBurger
-OK   sumGauge
-OK   tfMatrix
-OK   perfGrid
+MISS sumGauge
+MISS tfMatrix
+MISS perfGrid
 OK   viewport-fit=cover
 === https://xauusd-terminal-aycq.onrender.com ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.234135s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=6705 TIME=0.298645s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>XAUUSD Terminal — Nexora</title>
-
+  <title>Terminal — XAUUSD Terminal</title
 --- checks ---
 OK   XAUUSD Terminal
 OK   assets/css/terminal.css
@@ -39,9 +37,9 @@ OK   assets/js/xau-pro.js
 OK   assets/js/terminal-pro.js
 OK   priceChart
 OK   navBurger
-OK   sumGauge
-OK   tfMatrix
-OK   perfGrid
+MISS sumGauge
+MISS tfMatrix
+MISS perfGrid
 OK   viewport-fit=cover
 === subresources ===
 === stages: githack ===
@@ -49,11 +47,11 @@ assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=26643
 assets/js/xau-pro.js           HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=11528
-assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=29100
+assets/js/terminal.js          HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=31390
 assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=21922
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript; charset=utf-8 SIZE=12778
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=231069
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=235006
 === subresources: render ===
 assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
@@ -64,7 +62,7 @@ assets/js/xau-data.js          HTTP=200 TYPE=application/javascript SIZE=26643
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript SIZE=12778
 assets/favicon.svg             HTTP=200 TYPE=image/svg+xml SIZE=632
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=246254
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=235006
 === fix markers: render ===
 OK   terminal.js has initReveal
 OK   terminal.js has js-reveal
