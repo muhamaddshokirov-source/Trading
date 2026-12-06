@@ -1,6 +1,6 @@
-time=2026-12-06T13:33:19Z
+time=2026-12-06T13:35:28Z
 === https://raw.githack.com/muhamaddshokirov-source/Trading/arena/e6321f12-trading/index.html ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.102213s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.075772s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -22,7 +22,7 @@ OK   tfMatrix
 OK   perfGrid
 OK   viewport-fit=cover
 === https://xauusd-terminal-aycq.onrender.com ===
-HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.291458s
+HTTP=200 TYPE=text/html; charset=utf-8 SIZE=18286 TIME=0.266740s
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -57,14 +57,19 @@ xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=24389
 === subresources: render ===
 assets/css/terminal.css        HTTP=200 TYPE=text/css; charset=utf-8 SIZE=19609
 assets/css/pro.css             HTTP=200 TYPE=text/css; charset=utf-8 SIZE=12127
-assets/css/styles.css          HTTP=200 TYPE=text/css; charset=utf-8 SIZE=28400
+assets/css/styles.css          HTTP=200 TYPE=text/css; charset=utf-8 SIZE=28836
 assets/js/xau-pro.js           HTTP=200 TYPE=application/javascript SIZE=11528
 assets/js/terminal-pro.js      HTTP=200 TYPE=application/javascript SIZE=21922
 assets/js/xau-data.js          HTTP=200 TYPE=application/javascript SIZE=26643
 assets/js/pricechart.js        HTTP=200 TYPE=application/javascript SIZE=14704
 assets/js/data.js              HTTP=200 TYPE=application/javascript SIZE=12778
 assets/favicon.svg             HTTP=200 TYPE=image/svg+xml SIZE=632
-xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=243891
+xauusd-terminal.html           HTTP=200 TYPE=text/html; charset=utf-8 SIZE=246254
+=== fix markers: render ===
+OK   terminal.js has initReveal
+OK   terminal.js has js-reveal
+OK   styles.css fail-open reveal
+OK   .reveal visible by default
 === journal pages: render ===
 index.html         HTTP=200 SIZE=6180
 trades.html        HTTP=200 SIZE=3978
