@@ -54,7 +54,7 @@ OPENAI_MODEL=gpt-4o-mini
 
 ## Deployment
 
-A GitHub Pages workflow (`.github/workflows/pages.yml`) is included for a permanent **static demo** at the repository project path. It builds with the `/Trading/` base URL and uses the local Uzbek AI fallback; GitHub Pages does not run the `/api/*` serverless functions. Demo data stays in that browser’s `localStorage`. Enable **Settings → Pages → Build and deployment → GitHub Actions** before the first publish.
+A GitHub Pages workflow (`.github/workflows/pages.yml`) is included for a permanent **static demo** at the repository project path. The public URL is [muhamaddshokirov-source.github.io/Trading](https://muhamaddshokirov-source.github.io/Trading/). It builds with the `/Trading/` base URL and uses the local Uzbek AI fallback; GitHub Pages does not run the `/api/*` serverless functions. Demo data stays in that browser’s `localStorage`. Enable **Settings → Pages → Build and deployment → GitHub Actions** before the first publish.
 
 Vercel is the supported full-stack deployment target:
 
