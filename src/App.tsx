@@ -13,6 +13,18 @@ const demoProfile: Profile = { ...emptyProfile, fullName:'Demo Foydalanuvchi', a
 const EQ = [{id:'gantel',uz:'Gantellar'},{id:'shtanga',uz:'Shtanga'},{id:'mashina',uz:'Mashinalar'},{id:'blok',uz:'Blok (cable)'},{id:'yugurish',uz:'Yugurish yo\'lagi'},{id:'skamya',uz:'Skamya'},{id:'turnik',uz:'Turnik'},{id:'tana',uz:'Tana vazni'}]
 const equipmentName = (id: string) => EQ.find(item => item.id === id)?.uz || id
 
+function openExerciseVideo(exercise: Exercise, setVideoExercise: (value: Exercise | null) => void) {
+  const watchUrl = exercise.videoUrl ? youtubeWatchUrl(exercise.videoUrl) : null
+  const isTouchDevice = typeof window !== 'undefined' && (window.innerWidth <= 767 || navigator.maxTouchPoints > 0)
+  // Mobile webviews often block YouTube's embedded player. Open the normal mobile watch page
+  // directly from the tap instead of leaving users with a blank iframe.
+  if (isTouchDevice && watchUrl) {
+    window.location.assign(watchUrl)
+    return
+  }
+  setVideoExercise(exercise)
+}
+
 function emptyState(): State { return { user:null, profile:null, plan:null, nutrition:null, logs:[], progress:[], chat:[{role:'ai',text:'Salom! Men FitGen AI murabbiyingizman. Mashq texnikasi, bugungi reja, ovqatlanish haqida so\'rang.'}], onboarded:false } }
 function load(): State {
   try {
@@ -458,7 +470,7 @@ function Dashboard({ p, plan, nut, pct, done, total, todayPlan, todayIsWorkout, 
             <p className="mt-3 max-w-lg text-sm md:text-base text-white/65">{todayIsWorkout ? 'Rejangizdagi mashqlarni o‘z sur’atingizda bajaring. Avval texnika, keyin muntazamlik.' : `Bugun tiklanish kuni. Keyingi mashg‘ulot ${featuredPlan.day} kuni — tayyorgarlikni xotirjam rejalashtiring.`}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <button onClick={() => go('workout')} className="btn btn-volt !rounded-xl !px-5 !py-3 text-sm"><Dumbbell size={17}/>{todayIsWorkout ? 'Mashg‘ulotni ochish' : 'Rejani ko‘rish'}<ArrowRight size={16}/></button>
-              <button onClick={() => setVideoExercise(featuredExercise)} className="btn !rounded-xl !border !border-white/20 !bg-black/25 !px-4 !py-3 text-sm text-white backdrop-blur hover:!bg-black/45"><PlayCircle size={17} className="text-lime-300"/> Video dars</button>
+              <button onClick={() => openExerciseVideo(featuredExercise, setVideoExercise)} className="btn !rounded-xl !border !border-white/20 !bg-black/25 !px-4 !py-3 text-sm text-white backdrop-blur hover:!bg-black/45"><PlayCircle size={17} className="text-lime-300"/> Video dars</button>
               <span className="ml-1 text-[11px] text-white/45">{featuredPlan.exercises.length} mashq <span className="mx-1">·</span> {plan.sessionDuration || `${p.minutes} daqiqa`}</span>
             </div>
           </div>
@@ -544,9 +556,9 @@ function Workout({ plan, profile, setPlan, logs, setLogs, onRegen, generating }:
             <div className="flex items-center gap-3"><span className="text-xs text-white/45">{completed}/{day.exercises.length} bajarildi</span><div className="day-progress"><div style={{width:`${day.exercises.length ? completed/day.exercises.length*100 : 0}%`}}/></div></div>
           </div>
           {day.warmup && <div className="workout-warmup">
-            <button className="workout-warmup-image" onClick={() => setVideoExercise(exById(day.warmup.exerciseId))} aria-label={`${exById(day.warmup.exerciseId).uz} video darsi`}><img src={exById(day.warmup.exerciseId).image} alt={`Erkak sportchi: ${exById(day.warmup.exerciseId).uz}`} loading="lazy"/></button>
+            <button className="workout-warmup-image" onClick={() => openExerciseVideo(exById(day.warmup.exerciseId), setVideoExercise)} aria-label={`${exById(day.warmup.exerciseId).uz} video darsi`}><img src={exById(day.warmup.exerciseId).image} alt={`Erkak sportchi: ${exById(day.warmup.exerciseId).uz}`} loading="lazy"/></button>
             <div className="min-w-0 flex-1"><p className="eyebrow">QIZISH · {day.warmup.duration}</p><h3 className="mt-1 font-extrabold">{exById(day.warmup.exerciseId).uz}</h3><p className="mt-1 text-xs text-white/55">{day.warmup.note}</p></div>
-            <button onClick={() => setVideoExercise(exById(day.warmup.exerciseId))} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><Play size={14}/> Video dars</button>
+            <button onClick={() => openExerciseVideo(exById(day.warmup.exerciseId), setVideoExercise)} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><Play size={14}/> Video dars</button>
           </div>}
           <div className="divide-y divide-white/[.055]">{day.exercises.map((prescription: any, index: number) => {
             const exercise = exById(prescription.exerciseId)
@@ -555,7 +567,7 @@ function Workout({ plan, profile, setPlan, logs, setLogs, onRegen, generating }:
             const expanded = open === `${day.id}:${exercise.id}`
             return <article key={`${day.id}:${exercise.id}`} className={`workout-exercise ${done ? 'workout-exercise-done' : ''}`}>
               <div className="workout-exercise-row flex items-start gap-3 p-3 sm:gap-4 sm:p-4 md:p-5">
-                <button className="exercise-image-button relative w-[92px] h-[92px] sm:w-[148px] sm:h-[130px] shrink-0 overflow-hidden rounded-2xl" onClick={() => setVideoExercise(exercise)} aria-label={`${exercise.uz} video darsi`}>
+                <button className="exercise-image-button relative w-[92px] h-[92px] sm:w-[148px] sm:h-[130px] shrink-0 overflow-hidden rounded-2xl" onClick={() => openExerciseVideo(exercise, setVideoExercise)} aria-label={`${exercise.uz} video darsi`}>
                   <img src={exercise.image} className="h-full w-full object-cover" alt={`Erkak sportchi: ${exercise.uz}`} loading="lazy"/>
                   <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"/><span className="exercise-video-label absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur"><PlayCircle size={13} className="text-lime-300"/>Video dars</span>
                 </button>
@@ -567,7 +579,7 @@ function Workout({ plan, profile, setPlan, logs, setLogs, onRegen, generating }:
                   <div className="flex flex-wrap gap-2 mt-3">{[[`${prescription.sets} set`,Dumbbell],[prescription.unit === 'seconds' ? `${prescription.reps} soniya ushlash` : prescription.unit === 'perSide' ? `${prescription.reps} har tomonga` : `${prescription.reps} takror`,Repeat],[`${prescription.rest}s dam`,Clock]].map(([text,Icon]:any)=><span key={text} className="prescription-chip"><Icon size={12}/>{text}</span>)}</div>
                   <div className="flex flex-wrap gap-2 mt-4">
                     <button onClick={() => toggle(day.id,exercise.id)} className={`btn !rounded-xl !px-3.5 !py-2 text-xs ${done ? 'bg-lime-300 text-[#0b100c]' : 'btn-ghost'}`}>{done ? <><Check size={14}/> Bajarildi</> : <><CheckCircle2 size={14}/> Bajarildi</>}</button>
-                    <button onClick={() => setVideoExercise(exercise)} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><Play size={14} className="text-lime-300"/> Video</button>
+                    <button onClick={() => openExerciseVideo(exercise, setVideoExercise)} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><Play size={14} className="text-lime-300"/> Video</button>
                     <button onClick={() => setOpen(expanded ? null : `${day.id}:${exercise.id}`)} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><BookOpen size={14}/>{expanded ? 'Yopish' : 'Texnika'}</button>
                     <button onClick={() => setReplaceFor({dayId:day.id,oldId:exercise.id,muscle:exercise.muscle})} className="btn btn-ghost !rounded-xl !px-3.5 !py-2 text-xs"><RefreshCw size={14}/> Almashtirish</button>
                   </div>
@@ -611,31 +623,40 @@ function LibraryView() {
         <div className="relative overflow-hidden">
           <button onClick={()=>setSelected(exercise)} className="block w-full text-left" aria-label={`${exercise.uz} haqida batafsil`}><img src={exercise.image} className="library-image transition duration-500 group-hover:scale-[1.025]" alt={`Erkak sportchi: ${exercise.uz}`} loading="lazy"/></button>
           <div className="absolute left-3 top-3 flex gap-1.5"><span className="exercise-tag exercise-tag-dark">{exercise.muscleUz}</span><span className="exercise-tag exercise-tag-dark">{exercise.difficulty}</span></div>
-          <button onClick={()=>setVideoExercise(exercise)} className="exercise-video-button absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-[#080a09]/80 px-3 py-2 text-[11px] font-bold text-white backdrop-blur hover:border-lime-300/60 hover:text-lime-200"><PlayCircle size={15} className="text-lime-300"/>{exercise.video || exercise.videoUrl ? 'Video dars' : 'Video qidirish'}</button>
+          <button onClick={()=>openExerciseVideo(exercise, setVideoExercise)} className="exercise-video-button absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-[#080a09]/80 px-3 py-2 text-[11px] font-bold text-white backdrop-blur hover:border-lime-300/60 hover:text-lime-200"><PlayCircle size={15} className="text-lime-300"/>{exercise.video || exercise.videoUrl ? 'Video dars' : 'Video qidirish'}</button>
         </div>
         <div className="p-4"><button onClick={()=>setSelected(exercise)} className="text-left"><h3 className="font-extrabold text-base hover:text-lime-200">{exercise.uz}</h3><p className="text-xs text-white/40 mt-1">{exercise.en}</p></button><p className="text-xs text-white/45 mt-3 line-clamp-2">{exercise.desc}</p><div className="flex items-center justify-between mt-4 gap-2"><span className="text-[10px] text-white/35 truncate">{exercise.equipment.map(equipmentName).join(' · ')}</span><button onClick={()=>setSelected(exercise)} className="icon-link shrink-0">Tafsilot <ArrowRight size={14}/></button></div></div>
       </article>)}</div> : <div className="empty-state py-12"><Search size={24} className="mx-auto mb-2 text-white/30"/>Mos mashq topilmadi. Boshqa qidiruv so‘zini kiriting.</div>}
 
       {selected && <div className="dialog-backdrop" onClick={()=>setSelected(null)}><div className="dialog-card max-w-3xl overflow-hidden !p-0" role="dialog" aria-modal="true" aria-label={selected.uz} onClick={event=>event.stopPropagation()}>
         <div className="exercise-dialog-hero relative"><img src={selected.image} className="h-56 w-full object-cover" alt={`Erkak sportchi: ${selected.uz}`}/><div className="absolute inset-0 bg-gradient-to-t from-[#111714] via-transparent to-transparent"/><button onClick={()=>setSelected(null)} className="icon-close absolute right-4 top-4" aria-label="Yopish"><X size={18}/></button><div className="absolute left-5 bottom-4"><p className="eyebrow">{selected.muscleUz} · {selected.difficulty}</p><h2 className="text-2xl font-black mt-1">{selected.uz}</h2><p className="text-sm text-white/55">{selected.en}</p></div></div>
-        <div className="p-5 md:p-6"><p className="text-sm text-white/65">{selected.desc}</p><div className="grid md:grid-cols-2 gap-3 mt-5"><div className="detail-panel"><b className="text-lime-200">Texnika qadamlari</b><ol className="list-decimal ml-4 mt-2 space-y-1.5 text-sm text-white/65">{selected.steps.map((step,index)=><li key={index}>{step}</li>)}</ol></div><div className="space-y-3"><div className="detail-panel"><b className="text-rose-200">Ko‘p uchraydigan xatolar</b><ul className="list-disc ml-4 mt-2 space-y-1 text-sm text-white/60">{selected.mistakes.map((mistake,index)=><li key={index}>{mistake}</li>)}</ul></div><div className="detail-panel"><b className="text-amber-200">Xavfsizlik</b><p className="text-sm text-white/60 mt-2">{selected.safety}</p><p className="text-xs text-white/40 mt-2">Mushaklar: {selected.muscles.join(', ')}</p></div></div></div><div className="mt-4 flex flex-wrap items-center gap-3"><span className="text-xs text-white/40">Jihoz: {selected.equipment.map(equipmentName).join(', ')}</span><button onClick={()=>setVideoExercise(selected)} className="btn btn-volt !rounded-xl !px-4 !py-2.5 text-xs"><PlayCircle size={15}/> Video darsni ochish</button></div></div>
+        <div className="p-5 md:p-6"><p className="text-sm text-white/65">{selected.desc}</p><div className="grid md:grid-cols-2 gap-3 mt-5"><div className="detail-panel"><b className="text-lime-200">Texnika qadamlari</b><ol className="list-decimal ml-4 mt-2 space-y-1.5 text-sm text-white/65">{selected.steps.map((step,index)=><li key={index}>{step}</li>)}</ol></div><div className="space-y-3"><div className="detail-panel"><b className="text-rose-200">Ko‘p uchraydigan xatolar</b><ul className="list-disc ml-4 mt-2 space-y-1 text-sm text-white/60">{selected.mistakes.map((mistake,index)=><li key={index}>{mistake}</li>)}</ul></div><div className="detail-panel"><b className="text-amber-200">Xavfsizlik</b><p className="text-sm text-white/60 mt-2">{selected.safety}</p><p className="text-xs text-white/40 mt-2">Mushaklar: {selected.muscles.join(', ')}</p></div></div></div><div className="mt-4 flex flex-wrap items-center gap-3"><span className="text-xs text-white/40">Jihoz: {selected.equipment.map(equipmentName).join(', ')}</span><button onClick={()=>openExerciseVideo(selected, setVideoExercise)} className="btn btn-volt !rounded-xl !px-4 !py-2.5 text-xs"><PlayCircle size={15}/> Video darsni ochish</button></div></div>
       </div></div>}
       {videoExercise && <ExerciseVideoDialog exercise={videoExercise} onClose={()=>setVideoExercise(null)}/>}
     </div>
   )
 }
 
-function youtubeEmbedUrl(videoUrl: string): string | null {
+function youtubeVideoId(videoUrl: string): string | null {
   try {
     const url = new URL(videoUrl)
     const host = url.hostname.replace(/^www\./, '').toLowerCase()
     if (host !== 'youtube.com' && host !== 'm.youtube.com' && host !== 'youtu.be') return null
     const id = host === 'youtu.be' ? url.pathname.split('/').filter(Boolean)[0] : url.searchParams.get('v')
-    if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) return null
-    return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`
+    return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null
   } catch {
     return null
   }
+}
+
+function youtubeEmbedUrl(videoUrl: string): string | null {
+  const id = youtubeVideoId(videoUrl)
+  return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1` : null
+}
+
+function youtubeWatchUrl(videoUrl: string): string | null {
+  const id = youtubeVideoId(videoUrl)
+  return id ? `https://m.youtube.com/watch?v=${id}` : null
 }
 
 function ExerciseVideoDialog({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
